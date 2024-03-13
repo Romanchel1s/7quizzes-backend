@@ -1,0 +1,11 @@
+@startuml
+User -> GameControler: Post (games)
+GameControler -> GameService: CreateGame(userId)
+GameService -> GameRepo: create(userid)
+GameRepo -> GameService: gameId
+GameService -> QuestionRepo: getNextQuestion
+QuestionRepo -> GameService: question
+GameService -> User: 201 + json
+User -> GameService: json (answer)
+GameService -> QuestionRepo: getNextQueston
+@enduml

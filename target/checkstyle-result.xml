@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="6.11.2">
+<file name="/home/roman/7bits/7quizzes-backend/src/main/java/it/sevenbits/sixthpractice/package-info.java">
+</file>
+<file name="/home/roman/7bits/7quizzes-backend/src/main/java/it/sevenbits/sixthpractice/Application.java">
+</file>
+<file name="/home/roman/7bits/7quizzes-backend/src/main/java/it/sevenbits/sixthpractice/config/ServiceConfig.java">
+<error line="0" severity="warning" message="Missing package-info.java file." source="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocPackageCheck"/>
+</file>
+<file name="/home/roman/7bits/7quizzes-backend/src/main/java/it/sevenbits/sixthpractice/config/RepositoryConfig.java">
+</file>
+<file name="/home/roman/7bits/7quizzes-backend/src/main/java/it/sevenbits/sixthpractice/core/model/questions/package-info.java">
+</file>
+<file name="/home/roman/7bits/7quizzes-backend/src/main/java/it/sevenbits/sixthpractice/core/model/questions/AnswerQuestionRequest.java">
+</file>
+<file name="/home/roman/7bits/7quizzes-backend/src/main/java/it/sevenbits/sixthpractice/core/model/questions/QuestionAnswer.java">
+</file>
+<file name="/home/roman/7bits/7quizzes-backend/src/main/java/it/sevenbits/sixthpractice/core/model/questions/Question.java">
+</file>
+<file name="/home/roman/7bits/7quizzes-backend/src/main/java/it/sevenbits/sixthpractice/core/model/questions/QuestionWithOptions.java">
+</file>
+<file name="/home/roman/7bits/7quizzes-backend/src/main/java/it/sevenbits/sixthpractice/core/model/questions/AnswerQuestionResponse.java">
+</file>
+<file name="/home/roman/7bits/7quizzes-backend/src/main/java/it/sevenbits/sixthpractice/core/model/rooms/GameRoom.java">
+<error line="0" severity="warning" message="Missing package-info.java file." source="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocPackageCheck"/>
+</file>
+<file name="/home/roman/7bits/7quizzes-backend/src/main/java/it/sevenbits/sixthpractice/core/service/games/package-info.java">
+</file>
+<file name="/home/roman/7bits/7quizzes-backend/src/main/java/it/sevenbits/sixthpractice/core/service/games/SimpleGameService.java">
+</file>
+<file name="/home/roman/7bits/7quizzes-backend/src/main/java/it/sevenbits/sixthpractice/core/service/games/GameService.java">
+</file>
+<file name="/home/roman/7bits/7quizzes-backend/src/main/java/it/sevenbits/sixthpractice/core/repository/questions/package-info.java">
+</file>
+<file name="/home/roman/7bits/7quizzes-backend/src/main/java/it/sevenbits/sixthpractice/core/repository/questions/QuestionRepository.java">
+</file>
+<file name="/home/roman/7bits/7quizzes-backend/src/main/java/it/sevenbits/sixthpractice/core/repository/questions/SimpleQuestionRepository.java">
+</file>
+<file name="/home/roman/7bits/7quizzes-backend/src/main/java/it/sevenbits/sixthpractice/core/repository/games/package-info.java">
+</file>
+<file name="/home/roman/7bits/7quizzes-backend/src/main/java/it/sevenbits/sixthpractice/core/repository/games/SimpleGameRoomRepository.java">
+</file>
+<file name="/home/roman/7bits/7quizzes-backend/src/main/java/it/sevenbits/sixthpractice/core/repository/games/GameRoomRepository.java">
+</file>
+<file name="/home/roman/7bits/7quizzes-backend/src/main/java/it/sevenbits/sixthpractice/web/controller/package-info.java">
+</file>
+<file name="/home/roman/7bits/7quizzes-backend/src/main/java/it/sevenbits/sixthpractice/web/controller/HelloController.java">
+</file>
+<file name="/home/roman/7bits/7quizzes-backend/src/main/java/it/sevenbits/sixthpractice/web/controller/GameController.java">
+</file>
+<file name="/home/roman/7bits/7quizzes-backend/src/main/resources/application.properties">
+</file>
+</checkstyle>

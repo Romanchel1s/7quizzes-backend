@@ -16,7 +16,7 @@ public class QuestionWithOptions {
      *
      * @param questionId         The ID of the question.
      * @param questionText       The text of the question.
-     * @param questionAnswerList The list of answers/options for the question.
+     * @param answersList The list of answers/options for the question.
      */
     public QuestionWithOptions(
             @JsonProperty("questionId") final String questionId,

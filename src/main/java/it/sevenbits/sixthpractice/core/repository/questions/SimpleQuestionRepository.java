@@ -64,7 +64,7 @@ public class SimpleQuestionRepository implements QuestionRepository {
     public QuestionWithOptions createQuestion(final QuestionWithOptions question) {
         QuestionWithOptions newQuestion = new QuestionWithOptions(
                 question.getQuestionId(),
-                question.getQuestionText(), question.getAnswerQuestionRequest()
+                question.getQuestionText(), question.getAnswersList()
         );
         questionMap.put(newQuestion.getQuestionId(), newQuestion);
         return newQuestion;

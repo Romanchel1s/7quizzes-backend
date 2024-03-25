@@ -10,7 +10,7 @@ import java.util.Objects;
 public class QuestionWithOptions {
     private String questionId;
     private String questionText;
-    private List<QuestionAnswer> questionAnswerList;
+    private List<QuestionAnswer> answersList;
     /**
      * Constructs a QuestionWithOptions object with the provided parameters.
      *
@@ -21,9 +21,9 @@ public class QuestionWithOptions {
     public QuestionWithOptions(
             @JsonProperty("questionId") final String questionId,
             @JsonProperty("questionText") final String questionText,
-            @JsonProperty("questionAnswerList") final List<QuestionAnswer> questionAnswerList
+            @JsonProperty("answersList") final List<QuestionAnswer> answersList
     ) {
-        this.questionAnswerList = questionAnswerList;
+        this.answersList = answersList;
         this.questionId = questionId;
         this.questionText = questionText;
     }
@@ -33,8 +33,8 @@ public class QuestionWithOptions {
     public String getQuestionText() {
         return questionText;
     }
-    public List<QuestionAnswer> getAnswerQuestionRequest() {
-        return  questionAnswerList;
+    public List<QuestionAnswer> getAnswersList() {
+        return  answersList;
     }
     @Override
     public boolean equals(final Object o) {

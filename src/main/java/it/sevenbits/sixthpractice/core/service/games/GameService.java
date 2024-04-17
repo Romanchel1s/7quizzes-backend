@@ -4,6 +4,10 @@ import it.sevenbits.sixthpractice.core.model.questions.AnswerQuestionRequest;
 import it.sevenbits.sixthpractice.core.model.questions.AnswerQuestionResponse;
 import it.sevenbits.sixthpractice.core.model.questions.Question;
 import it.sevenbits.sixthpractice.core.model.questions.QuestionWithOptions;
+
+import java.sql.SQLException;
+import java.util.List;
+
 /**
  * Interface defining operations for managing game sessions and gameplay logic.
  * This service provides methods for starting a game, retrieving questions, and answering questions.
@@ -33,4 +37,5 @@ public interface GameService {
      * @return The response indicating whether the answer was correct and additional information.
      */
     AnswerQuestionResponse answerQuestion(String roomId, String questionId, AnswerQuestionRequest answer);
+    List<QuestionWithOptions> getAllQuestion(String roomId) throws SQLException;
 }

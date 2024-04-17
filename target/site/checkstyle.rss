@@ -25,9 +25,9 @@ under the License.
     <language>en-us</language>
     <copyright>&#169;2024</copyright>
     <item>
-      <title>File: 24,
+      <title>File: 25,
              Errors: 0,
-             Warnings: 2,
+             Warnings: 19,
              Infos: 0
       </title>
             <link>https://spring.io/projects/spring-boot/homework/checkstyle.html</link>
@@ -88,34 +88,6 @@ under the License.
               </tr>
                           <tr>
                 <td>
-                  <a href="https://spring.io/projects/spring-boot/homework/checkstyle.html#it.sevenbits.sixthpractice.core.model.questions.Question.java">it/sevenbits/sixthpractice/core/model/questions/Question.java</a>
-                </td>
-                <td>
-                  0
-                </td>
-                <td>
-                  0
-                </td>
-                <td>
-                  0
-                </td>
-              </tr>
-                          <tr>
-                <td>
-                  <a href="https://spring.io/projects/spring-boot/homework/checkstyle.html#it.sevenbits.sixthpractice.core.service.games.package-info.java">it/sevenbits/sixthpractice/core/service/games/package-info.java</a>
-                </td>
-                <td>
-                  0
-                </td>
-                <td>
-                  0
-                </td>
-                <td>
-                  0
-                </td>
-              </tr>
-                          <tr>
-                <td>
                   <a href="https://spring.io/projects/spring-boot/homework/checkstyle.html#it.sevenbits.sixthpractice.core.model.questions.AnswerQuestionResponse.java">it/sevenbits/sixthpractice/core/model/questions/AnswerQuestionResponse.java</a>
                 </td>
                 <td>
@@ -136,7 +108,7 @@ under the License.
                   0
                 </td>
                 <td>
-                  0
+                  1
                 </td>
                 <td>
                   0
@@ -144,13 +116,13 @@ under the License.
               </tr>
                           <tr>
                 <td>
-                  <a href="https://spring.io/projects/spring-boot/homework/checkstyle.html#it.sevenbits.sixthpractice.core.model.rooms.GameRoom.java">it/sevenbits/sixthpractice/core/model/rooms/GameRoom.java</a>
+                  <a href="https://spring.io/projects/spring-boot/homework/checkstyle.html#it.sevenbits.sixthpractice.core.repository.questions.DataBaseQuestionRepository.java">it/sevenbits/sixthpractice/core/repository/questions/DataBaseQuestionRepository.java</a>
                 </td>
                 <td>
                   0
                 </td>
                 <td>
-                  1
+                  10
                 </td>
                 <td>
                   0
@@ -186,34 +158,6 @@ under the License.
               </tr>
                           <tr>
                 <td>
-                  <a href="https://spring.io/projects/spring-boot/homework/checkstyle.html#it.sevenbits.sixthpractice.core.model.questions.QuestionWithOptions.java">it/sevenbits/sixthpractice/core/model/questions/QuestionWithOptions.java</a>
-                </td>
-                <td>
-                  0
-                </td>
-                <td>
-                  0
-                </td>
-                <td>
-                  0
-                </td>
-              </tr>
-                          <tr>
-                <td>
-                  <a href="https://spring.io/projects/spring-boot/homework/checkstyle.html#it.sevenbits.sixthpractice.web.controller.package-info.java">it/sevenbits/sixthpractice/web/controller/package-info.java</a>
-                </td>
-                <td>
-                  0
-                </td>
-                <td>
-                  0
-                </td>
-                <td>
-                  0
-                </td>
-              </tr>
-                          <tr>
-                <td>
                   <a href="https://spring.io/projects/spring-boot/homework/checkstyle.html#it.sevenbits.sixthpractice.core.model.questions.package-info.java">it/sevenbits/sixthpractice/core/model/questions/package-info.java</a>
                 </td>
                 <td>
@@ -228,13 +172,13 @@ under the License.
               </tr>
                           <tr>
                 <td>
-                  <a href="https://spring.io/projects/spring-boot/homework/checkstyle.html#application.properties">application.properties</a>
+                  <a href="https://spring.io/projects/spring-boot/homework/checkstyle.html#it.sevenbits.sixthpractice.config.QuizzDataBaseConfig.java">it/sevenbits/sixthpractice/config/QuizzDataBaseConfig.java</a>
                 </td>
                 <td>
                   0
                 </td>
                 <td>
-                  0
+                  3
                 </td>
                 <td>
                   0
@@ -284,20 +228,6 @@ under the License.
               </tr>
                           <tr>
                 <td>
-                  <a href="https://spring.io/projects/spring-boot/homework/checkstyle.html#it.sevenbits.sixthpractice.config.RepositoryConfig.java">it/sevenbits/sixthpractice/config/RepositoryConfig.java</a>
-                </td>
-                <td>
-                  0
-                </td>
-                <td>
-                  0
-                </td>
-                <td>
-                  0
-                </td>
-              </tr>
-                          <tr>
-                <td>
                   <a href="https://spring.io/projects/spring-boot/homework/checkstyle.html#it.sevenbits.sixthpractice.Application.java">it/sevenbits/sixthpractice/Application.java</a>
                 </td>
                 <td>
@@ -318,7 +248,7 @@ under the License.
                   0
                 </td>
                 <td>
-                  0
+                  1
                 </td>
                 <td>
                   0
@@ -333,6 +263,104 @@ under the License.
                 </td>
                 <td>
                   0
+                </td>
+                <td>
+                  0
+                </td>
+              </tr>
+                          <tr>
+                <td>
+                  <a href="https://spring.io/projects/spring-boot/homework/checkstyle.html#it.sevenbits.sixthpractice.core.repository.games.GameRoomRepository.java">it/sevenbits/sixthpractice/core/repository/games/GameRoomRepository.java</a>
+                </td>
+                <td>
+                  0
+                </td>
+                <td>
+                  0
+                </td>
+                <td>
+                  0
+                </td>
+              </tr>
+                          <tr>
+                <td>
+                  <a href="https://spring.io/projects/spring-boot/homework/checkstyle.html#it.sevenbits.sixthpractice.core.model.questions.Question.java">it/sevenbits/sixthpractice/core/model/questions/Question.java</a>
+                </td>
+                <td>
+                  0
+                </td>
+                <td>
+                  0
+                </td>
+                <td>
+                  0
+                </td>
+              </tr>
+                          <tr>
+                <td>
+                  <a href="https://spring.io/projects/spring-boot/homework/checkstyle.html#it.sevenbits.sixthpractice.core.service.games.package-info.java">it/sevenbits/sixthpractice/core/service/games/package-info.java</a>
+                </td>
+                <td>
+                  0
+                </td>
+                <td>
+                  0
+                </td>
+                <td>
+                  0
+                </td>
+              </tr>
+                          <tr>
+                <td>
+                  <a href="https://spring.io/projects/spring-boot/homework/checkstyle.html#it.sevenbits.sixthpractice.core.model.rooms.GameRoom.java">it/sevenbits/sixthpractice/core/model/rooms/GameRoom.java</a>
+                </td>
+                <td>
+                  0
+                </td>
+                <td>
+                  1
+                </td>
+                <td>
+                  0
+                </td>
+              </tr>
+                          <tr>
+                <td>
+                  <a href="https://spring.io/projects/spring-boot/homework/checkstyle.html#it.sevenbits.sixthpractice.core.model.questions.QuestionWithOptions.java">it/sevenbits/sixthpractice/core/model/questions/QuestionWithOptions.java</a>
+                </td>
+                <td>
+                  0
+                </td>
+                <td>
+                  0
+                </td>
+                <td>
+                  0
+                </td>
+              </tr>
+                          <tr>
+                <td>
+                  <a href="https://spring.io/projects/spring-boot/homework/checkstyle.html#it.sevenbits.sixthpractice.web.controller.package-info.java">it/sevenbits/sixthpractice/web/controller/package-info.java</a>
+                </td>
+                <td>
+                  0
+                </td>
+                <td>
+                  0
+                </td>
+                <td>
+                  0
+                </td>
+              </tr>
+                          <tr>
+                <td>
+                  <a href="https://spring.io/projects/spring-boot/homework/checkstyle.html#it.sevenbits.sixthpractice.config.RepositoryConfig.java">it/sevenbits/sixthpractice/config/RepositoryConfig.java</a>
+                </td>
+                <td>
+                  0
+                </td>
+                <td>
+                  2
                 </td>
                 <td>
                   0
@@ -355,20 +383,6 @@ under the License.
                           <tr>
                 <td>
                   <a href="https://spring.io/projects/spring-boot/homework/checkstyle.html#it.sevenbits.sixthpractice.core.repository.questions.package-info.java">it/sevenbits/sixthpractice/core/repository/questions/package-info.java</a>
-                </td>
-                <td>
-                  0
-                </td>
-                <td>
-                  0
-                </td>
-                <td>
-                  0
-                </td>
-              </tr>
-                          <tr>
-                <td>
-                  <a href="https://spring.io/projects/spring-boot/homework/checkstyle.html#it.sevenbits.sixthpractice.core.repository.games.GameRoomRepository.java">it/sevenbits/sixthpractice/core/repository/games/GameRoomRepository.java</a>
                 </td>
                 <td>
                   0

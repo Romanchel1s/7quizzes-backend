@@ -13,6 +13,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+
+import java.util.List;
+
 /**
  * Controller class for managing game-related endpoints within a room.
  * Handles starting a game, retrieving questions, and submitting answers.
@@ -75,6 +78,15 @@ public class GameController {
                                                                  @RequestBody final AnswerQuestionRequest answer) {
         try {
             AnswerQuestionResponse q = gameService.answerQuestion(roomId, questionId, answer);
+            return ResponseEntity.ok().body(q);
+        } catch (Exception e) {
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+    @GetMapping("/question/all")
+    public ResponseEntity<List<QuestionWithOptions>> getAllQuestion(@PathVariable final String roomId) {
+        try {
+            List<QuestionWithOptions> q = gameService.getAllQuestion(roomId);
             return ResponseEntity.ok().body(q);
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);

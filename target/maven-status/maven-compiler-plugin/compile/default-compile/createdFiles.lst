@@ -4,6 +4,7 @@ it/sevenbits/sixthpractice/core/service/games/GameService.class
 it/sevenbits/sixthpractice/package-info.class
 it/sevenbits/sixthpractice/core/model/questions/QuestionWithOptions.class
 it/sevenbits/sixthpractice/web/controller/HelloController.class
+it/sevenbits/sixthpractice/config/QuizzDataBaseConfig.class
 it/sevenbits/sixthpractice/core/model/questions/AnswerQuestionRequest.class
 it/sevenbits/sixthpractice/core/repository/games/package-info.class
 it/sevenbits/sixthpractice/Application.class
@@ -16,6 +17,7 @@ it/sevenbits/sixthpractice/core/model/questions/Question.class
 it/sevenbits/sixthpractice/core/repository/games/SimpleGameRoomRepository.class
 it/sevenbits/sixthpractice/config/RepositoryConfig.class
 it/sevenbits/sixthpractice/config/ServiceConfig.class
+it/sevenbits/sixthpractice/core/repository/questions/DataBaseQuestionRepository.class
 it/sevenbits/sixthpractice/core/repository/questions/package-info.class
 it/sevenbits/sixthpractice/core/service/games/package-info.class
 it/sevenbits/sixthpractice/core/service/games/SimpleGameService.class

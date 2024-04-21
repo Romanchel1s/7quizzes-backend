@@ -10,14 +10,11 @@ import java.sql.*;
 public class DataBaseQuestionRepository implements QuestionRepository {
     private static final int numberOfQuestions = 2;
     private final JdbcOperations jdbcOperations;
-    private final Queue<String> questionIdQueue;
+    // roomId, questionId
+    private final Dictionary<String, Queue<String>> gameQuestions;
     public DataBaseQuestionRepository(JdbcOperations jdbcOperations) {
-        this.questionIdQueue = new LinkedList<>();
         this.jdbcOperations = jdbcOperations;
-        String sql = "SELECT questionid FROM question ORDER BY RANDOM() LIMIT ?";
-
-        List<String> questions = jdbcOperations.queryForList(sql, new Object[]{numberOfQuestions}, String.class);
-        questionIdQueue.addAll(questions);
+        this.gameQuestions = new Hashtable<>();
     }
     @Override
     public List<QuestionWithOptions> getAllQuestions() {
@@ -77,9 +74,12 @@ public class DataBaseQuestionRepository implements QuestionRepository {
         return null;
     }
 
+
+
     @Override
-    public String getNextQuestionId() {
+    public String getNextQuestionId(String roomId) {
         try {
+            Queue<String> questionIdQueue = gameQuestions.get(roomId);
             return questionIdQueue.poll();
         } catch (NoSuchElementException e) {
             return "0";
@@ -96,5 +96,16 @@ public class DataBaseQuestionRepository implements QuestionRepository {
     public Integer getQuestionScore(String questionId) {
         String sql = "SELECT questionscore FROM question WHERE questionid = ?";
         return jdbcOperations.queryForObject(sql, new Object[]{questionId}, Integer.class);
+    }
+
+    @Override
+    public String createGame(String roomId) {
+        Queue<String> questionIdQueue = new LinkedList<>();
+        String sql = "SELECT questionid FROM question ORDER BY RANDOM() LIMIT ?";
+
+        List<String> questions = jdbcOperations.queryForList(sql, new Object[]{numberOfQuestions}, String.class);
+        questionIdQueue.addAll(questions);
+        gameQuestions.put(roomId, questionIdQueue);
+        return "";
     }
 }

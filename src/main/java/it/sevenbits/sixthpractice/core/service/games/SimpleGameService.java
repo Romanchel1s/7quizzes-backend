@@ -8,6 +8,8 @@ import it.sevenbits.sixthpractice.core.repository.games.GameRoomRepository;
 import it.sevenbits.sixthpractice.core.repository.questions.QuestionRepository;
 
 import java.sql.SQLException;
+import java.util.Dictionary;
+import java.util.Hashtable;
 import java.util.List;
 
 /**
@@ -17,8 +19,7 @@ import java.util.List;
 public class SimpleGameService implements GameService {
     private final GameRoomRepository gameRoomRepository;
     private final QuestionRepository questionRepository;
-    private Question firstQuestion = new Question("1");
-    private int totalScore;
+    private final Dictionary<String, Integer> playerScores; // <playerId, score>
     /**
      * Constructs a SimpleGameService with the specified repositories.
      *
@@ -28,11 +29,14 @@ public class SimpleGameService implements GameService {
     public SimpleGameService(final GameRoomRepository gameRoomRepository, final QuestionRepository questionRepository) {
         this.gameRoomRepository = gameRoomRepository;
         this.questionRepository = questionRepository;
-        totalScore = 0;
+        this.playerScores = new Hashtable<>();
     }
     @Override
     public Question startGame(final String roomId) {
         gameRoomRepository.createRoom();
+        questionRepository.createGame(roomId);
+        playerScores.put(roomId, 0);
+        Question firstQuestion = new Question(questionRepository.getNextQuestionId(roomId));
         return firstQuestion;
     }
 
@@ -43,10 +47,12 @@ public class SimpleGameService implements GameService {
 
     @Override
     public AnswerQuestionResponse answerQuestion(final String roomId, final String questionId, final AnswerQuestionRequest answer) {
-        String nextQuestionId = questionRepository.getNextQuestionId();
+        String nextQuestionId = questionRepository.getNextQuestionId(roomId);
         String correctAnswerId = questionRepository.getCorrectAnswerId(questionId);
+        int totalScore = playerScores.get(roomId);
         if (correctAnswerId.equals(answer.getAnswerId())) {
             totalScore += questionRepository.getQuestionScore(questionId);
+            playerScores.put(roomId, totalScore);
         }
         return new AnswerQuestionResponse(correctAnswerId, nextQuestionId, totalScore, questionRepository.getQuestionScore(questionId));
     }

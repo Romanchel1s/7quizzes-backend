@@ -32,7 +32,7 @@ public interface QuestionRepository {
      *
      * @return A unique identifier string for the next question.
      */
-    String getNextQuestionId();
+    String getNextQuestionId(String roomId);
     /**
      * Retrieves the ID of the correct answer for a given question.
      *
@@ -47,4 +47,5 @@ public interface QuestionRepository {
      * @return The score value associated with the specified question.
      */
     Integer getQuestionScore(String questionId);
+    String createGame(String roomId);
 }

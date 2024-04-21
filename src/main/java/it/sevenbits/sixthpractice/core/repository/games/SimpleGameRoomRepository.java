@@ -1,6 +1,6 @@
 package it.sevenbits.sixthpractice.core.repository.games;
 
-import it.sevenbits.sixthpractice.core.model.rooms.GameRoom;
+import it.sevenbits.sixthpractice.core.model.games.GameRoom;
 
 
 import java.util.ArrayList;

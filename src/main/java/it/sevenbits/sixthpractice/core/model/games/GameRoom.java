@@ -1,4 +1,4 @@
-package it.sevenbits.sixthpractice.core.model.rooms;
+package it.sevenbits.sixthpractice.core.model.games;
 /**
  * Represents a game room where a game session can take place.
  */

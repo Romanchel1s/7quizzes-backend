@@ -1,9 +1,12 @@
 package it.sevenbits.sixthpractice.core.service.games;
 
+import it.sevenbits.sixthpractice.core.model.games.GameStatus;
+import it.sevenbits.sixthpractice.core.model.games.StartGameRequest;
 import it.sevenbits.sixthpractice.core.model.questions.AnswerQuestionRequest;
 import it.sevenbits.sixthpractice.core.model.questions.AnswerQuestionResponse;
 import it.sevenbits.sixthpractice.core.model.questions.Question;
 import it.sevenbits.sixthpractice.core.model.questions.QuestionWithOptions;
+import it.sevenbits.sixthpractice.core.model.rooms.*;
 
 import java.sql.SQLException;
 import java.util.List;
@@ -19,7 +22,7 @@ public interface GameService {
      * @param roomId The ID of the room where the game will be started.
      * @return The first question to be presented in the game.
      */
-    Question startGame(String roomId);
+    Question startGame(String roomId, StartGameRequest startGameRequest);
     /**
      * Retrieves a specific question with options for the specified room and question ID.
      *
@@ -38,4 +41,6 @@ public interface GameService {
      */
     AnswerQuestionResponse answerQuestion(String roomId, String questionId, AnswerQuestionRequest answer);
     List<QuestionWithOptions> getAllQuestion(String roomId) throws SQLException;
+    GameStatus getGameStatus(String roomId);
+
 }

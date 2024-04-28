@@ -84,7 +84,7 @@ public class SimpleQuestionRepository implements QuestionRepository {
     }
 
     @Override
-    public String createGame(String roomId) {
+    public String selectQuestions(String roomId) {
         return "";
     }
 }

@@ -47,5 +47,5 @@ public interface QuestionRepository {
      * @return The score value associated with the specified question.
      */
     Integer getQuestionScore(String questionId);
-    String createGame(String roomId);
+    String selectQuestions(String roomId);
 }

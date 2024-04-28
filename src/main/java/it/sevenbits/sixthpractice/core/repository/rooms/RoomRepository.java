@@ -1,29 +1,31 @@
-package it.sevenbits.sixthpractice.core.repository.games;
+package it.sevenbits.sixthpractice.core.repository.rooms;
 
-import it.sevenbits.sixthpractice.core.model.games.GameRoom;
+import it.sevenbits.sixthpractice.core.model.rooms.GetRoomResponse;
+import it.sevenbits.sixthpractice.core.model.rooms.Room;
 
 import java.util.List;
 /**
  * Interface defining operations to manage game rooms.
  */
-public interface GameRoomRepository {
+public interface RoomRepository {
     /**
      * Retrieves a list of all game rooms.
      *
      * @return List of GameRoom objects representing all game rooms.
      */
-    List<GameRoom> getAllGameRooms();
+    List<Room> getRooms();
     /**
      * Retrieves a game room by its unique identifier.
      *
      * @param id The unique identifier of the game room.
      * @return The GameRoom object corresponding to the provided ID, or null if not found.
      */
-    GameRoom getRoomById(String id);
+    GetRoomResponse getRoom(String id);
     /**
      * Creates a new game room.
      *
      * @return The newly created GameRoom object.
      */
-    GameRoom createRoom();
+    Room createRoom(Room room, String playerId);
+    void leaveRoom();
 }

@@ -99,7 +99,7 @@ public class DataBaseQuestionRepository implements QuestionRepository {
     }
 
     @Override
-    public String createGame(String roomId) {
+    public String selectQuestions(String roomId) {
         Queue<String> questionIdQueue = new LinkedList<>();
         String sql = "SELECT questionid FROM question ORDER BY RANDOM() LIMIT ?";
 

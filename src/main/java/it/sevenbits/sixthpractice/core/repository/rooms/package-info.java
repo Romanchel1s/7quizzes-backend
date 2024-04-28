@@ -7,4 +7,4 @@
  * Implementations of the {@link GameRoomRepository} interface include {@link SimpleGameRoomRepository},
  * which provides a simple in-memory storage mechanism for managing game rooms.
  */
-package it.sevenbits.sixthpractice.core.repository.games;
+package it.sevenbits.sixthpractice.core.repository.rooms;

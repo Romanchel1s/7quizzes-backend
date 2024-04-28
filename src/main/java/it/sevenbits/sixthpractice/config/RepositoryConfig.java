@@ -1,10 +1,13 @@
 package it.sevenbits.sixthpractice.config;
 
-import it.sevenbits.sixthpractice.core.repository.games.GameRoomRepository;
-import it.sevenbits.sixthpractice.core.repository.games.SimpleGameRoomRepository;
+import it.sevenbits.sixthpractice.core.repository.games.DataBaseGameRepository;
+import it.sevenbits.sixthpractice.core.repository.games.GameRepository;
+import it.sevenbits.sixthpractice.core.repository.players.DataBasePlayerRepository;
+import it.sevenbits.sixthpractice.core.repository.players.PlayerRepository;
+import it.sevenbits.sixthpractice.core.repository.rooms.DataBaseRoomRepository;
+import it.sevenbits.sixthpractice.core.repository.rooms.RoomRepository;
 import it.sevenbits.sixthpractice.core.repository.questions.DataBaseQuestionRepository;
 import it.sevenbits.sixthpractice.core.repository.questions.QuestionRepository;
-import it.sevenbits.sixthpractice.core.repository.questions.SimpleQuestionRepository;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -32,7 +35,15 @@ public class RepositoryConfig {
      */
 
     @Bean
-    public GameRoomRepository gameRoomRepository() {
-        return new SimpleGameRoomRepository();
+    public RoomRepository roomRepository(@Qualifier("quizzJdbcOperations") final JdbcOperations jdbcOperations) {
+        return new DataBaseRoomRepository(jdbcOperations);
+    }
+    @Bean
+    public PlayerRepository playerRepository(@Qualifier("quizzJdbcOperations") final JdbcOperations jdbcOperations) {
+        return new DataBasePlayerRepository(jdbcOperations);
+    }
+    @Bean
+    public GameRepository gameRepository(@Qualifier("quizzJdbcOperations") final JdbcOperations jdbcOperations) {
+        return new DataBaseGameRepository(jdbcOperations);
     }
 }

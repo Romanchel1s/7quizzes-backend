@@ -16,7 +16,6 @@ public class QuizzDataBaseConfig {
     @Bean
     @Qualifier("quizzDataSource")
     @ConfigurationProperties(prefix = "spring.datasource.quizz")
-    @FlywayDataSource
     public DataSource quizzDataSource() {
         return DataSourceBuilder.create().build();
     }

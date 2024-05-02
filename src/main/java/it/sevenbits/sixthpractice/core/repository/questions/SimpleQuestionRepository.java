@@ -71,7 +71,7 @@ public class SimpleQuestionRepository implements QuestionRepository {
 
     }
     @Override
-    public String getNextQuestionId(String roomId) {
+    public String getNextQuestionId(final String roomId) {
         return answerQueue.pop();
     }
     @Override
@@ -84,7 +84,7 @@ public class SimpleQuestionRepository implements QuestionRepository {
     }
 
     @Override
-    public String selectQuestions(String roomId) {
+    public String selectQuestions(final String roomId) {
         return "";
     }
 }

@@ -13,6 +13,7 @@ public class AnswerQuestionRequest {
      * Constructs an AnswerQuestionRequest object with the provided answer ID.
      *
      * @param answerId The ID of the selected answer.
+     * @param playerId The ID of the player.
      */
     public AnswerQuestionRequest(@JsonProperty("answerId") final String answerId, @JsonProperty("playerId") final String playerId) {
         this.answerId = answerId;

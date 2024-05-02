@@ -9,27 +9,41 @@ import java.sql.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
+/**
+ * DataBaseGameRepository is an implementation of the GameRepository interface that uses
+ * JdbcOperations to interact with a database.
+ */
 public class DataBaseGameRepository implements GameRepository {
     private final JdbcOperations jdbcOperations;
-    public DataBaseGameRepository(JdbcOperations jdbcOperations) {
+    private static final int NUMBER_OF_QUESTIONS = 4;
+    private static final int QUESTION_NUMBER = 0;
+    /**
+     * Constructs a DataBaseGameRepository with a specific JdbcOperations instance.
+     *
+     * This constructor initializes the repository with a given JdbcOperations object,
+     * which is used for database operations such as querying and updating game data.
+     *
+     * @param jdbcOperations the JdbcOperations instance to use for database interactions
+     *                       This parameter is required to perform database operations
+     *                       such as executing SQL queries and updates.
+     */
+    public DataBaseGameRepository(final JdbcOperations jdbcOperations) {
         this.jdbcOperations = jdbcOperations;
     }
     @Override
-    public void createGame(String roomId, String questionId) {
+    public void createGame(final String roomId, final String questionId) {
         String status = "READY_TO_START";
-        int questionNumber = 0;
-        int questionCount = 4;
         int rows = jdbcOperations.update(
                 "INSERT INTO game (status, roomid, questionid, questionnumber, questioncount) " +
                         "VALUES (?, ?, ?, ?, ?)",
-                status, roomId, questionId, questionNumber, questionCount
+                status, roomId, questionId, QUESTION_NUMBER, NUMBER_OF_QUESTIONS
         );
     }
 
     @Override
-    public GameStatus getGameStatus(String roomId) {
-        String sql = "SELECT g.status, g.questionid, g.questionnumber, g.questioncount, array_agg(p.playerid) as playerid, array_agg(p.score) AS playerscore " +
+    public GameStatus getGameStatus(final String roomId) {
+        String sql = "SELECT g.status, g.questionid, g.questionnumber, g.questioncount, " +
+                "array_agg(p.playerid) as playerid, array_agg(p.score) AS playerscore " +
         "FROM game g JOIN player p on g.roomid = p.roomid " +
         "WHERE g.roomid = ? " +
         "GROUP BY g.roomid";
@@ -75,7 +89,7 @@ public class DataBaseGameRepository implements GameRepository {
     }
 
     @Override
-    public void changeGameStatus(String roomId, String status) {
+    public void changeGameStatus(final String roomId, final String status) {
         String sql = "UPDATE game SET status = ? WHERE roomid = ?";
 
         int rowsUpdated = jdbcOperations.update(sql, status, roomId);
@@ -86,7 +100,7 @@ public class DataBaseGameRepository implements GameRepository {
     }
 
     @Override
-    public void updateQuestionNumber(String roomId) {
+    public void updateQuestionNumber(final String roomId) {
         String sql = "UPDATE game SET questionnumber = questionnumber + 1 WHERE roomid = ?";
 
         int rowsUpdated = jdbcOperations.update(sql, roomId);

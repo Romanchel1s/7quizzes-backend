@@ -18,17 +18,25 @@ import java.util.List;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 
+/**
+ * TimeGameService is an implementation of the GameService interface designed to manage game
+ * operations with a focus on timing and scheduling.
+ */
 public class TimeGameService implements GameService {
     private final ConcurrentTaskScheduler taskScheduler;
     private final PlayerRepository playerRepository;
     private final RoomRepository roomRepository;
     private final QuestionRepository questionRepository;
     private final GameRepository gameRepository;
+    private static final int NUMBER_OF_QUESTIONS = 4;
+    private static final int MILISECONDS = 30000;
     /**
      * Constructs a TimeGameService with the specified repositories.
      *
      * @param roomRepository   The repository for managing game rooms.
      * @param questionRepository   The repository for managing questions.
+     * @param gameRepository   The repository for managing games.
+     * @param playerRepository   The repository for managing players.
      */
     public TimeGameService(final RoomRepository roomRepository, final QuestionRepository questionRepository,
                            final GameRepository gameRepository, final PlayerRepository playerRepository) {
@@ -40,13 +48,13 @@ public class TimeGameService implements GameService {
         this.playerRepository = playerRepository;
     }
     @Override
-    public Question startGame(String roomId, StartGameRequest startGameRequest) {
+    public Question startGame(final String roomId, final StartGameRequest startGameRequest) {
         questionRepository.selectQuestions(roomId);
         gameRepository.changeGameStatus(roomId, "IN_PROGRESS");
 
         taskScheduler.schedule(
                 () -> gameRepository.changeGameStatus(roomId, "FINISHED"),
-                new Date(System.currentTimeMillis() + 30000*4) // Через 30*4 секунд
+                new Date(System.currentTimeMillis() + MILISECONDS * NUMBER_OF_QUESTIONS) // Через 30*4 секунд
         );
         Question firstQuestion = new Question(questionRepository.getNextQuestionId(roomId));
         gameRepository.updateQuestionNumber(roomId);
@@ -54,12 +62,12 @@ public class TimeGameService implements GameService {
     }
 
     @Override
-    public QuestionWithOptions getQuestion(String roomId, String questionId) {
+    public QuestionWithOptions getQuestion(final String roomId, final String questionId) {
         return questionRepository.getQuestionById(questionId);
     }
 
     @Override
-    public AnswerQuestionResponse answerQuestion(String roomId, String questionId, AnswerQuestionRequest answer) {
+    public AnswerQuestionResponse answerQuestion(final String roomId, final String questionId, final AnswerQuestionRequest answer) {
         String nextQuestionId = questionRepository.getNextQuestionId(roomId);
         String correctAnswerId = questionRepository.getCorrectAnswerId(questionId);
         GameStatus currentStatus = gameRepository.getGameStatus(roomId);
@@ -80,12 +88,12 @@ public class TimeGameService implements GameService {
     }
 
     @Override
-    public List<QuestionWithOptions> getAllQuestion(String roomId) throws SQLException {
+    public List<QuestionWithOptions> getAllQuestion(final String roomId) throws SQLException {
         return questionRepository.getAllQuestions();
     }
 
     @Override
-    public GameStatus getGameStatus(String roomId) {
+    public GameStatus getGameStatus(final String roomId) {
         return gameRepository.getGameStatus(roomId);
     }
 }

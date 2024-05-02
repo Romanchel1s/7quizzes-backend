@@ -7,15 +7,35 @@ import it.sevenbits.sixthpractice.core.model.rooms.GetRoomsResponse;
 import it.sevenbits.sixthpractice.core.service.rooms.RoomService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
 
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PathVariable;
+/**
+ * RoomController handles RESTful endpoints for room-related operations such as retrieving all rooms,
+ * creating a new room, and fetching information about a specific room.
+ */
 @RestController
 @RequestMapping("/")
 public class RoomController {
     private final RoomService roomService;
+    /**
+     * Constructs a RoomController with a given RoomService.
+     *
+     * @param roomService the RoomService to be used by this controller
+     */
     public RoomController(final RoomService roomService) {
         this.roomService = roomService;
     }
+    /**
+     * Gets a list of all rooms.
+     *
+     * @return a ResponseEntity containing a GetRoomsResponse with the list of all rooms,
+     *         or an HTTP status of 500 (Internal Server Error) if an exception occurs
+     */
     @GetMapping("/rooms")
     public ResponseEntity<GetRoomsResponse> getRooms() {
         try {
@@ -25,6 +45,13 @@ public class RoomController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+    /**
+     * Creates a new room.
+     *
+     * @param createRoomRequest a request body containing the information needed to create a room
+     * @return a ResponseEntity containing a CreateRoomResponse with the newly created room's details,
+     *         or an HTTP status of 500 (Internal Server Error) if an exception occurs
+     */
     @PostMapping("/rooms")
     public ResponseEntity<CreateRoomResponse> createRoom(@RequestBody final CreateRoomRequest createRoomRequest) {
         try {
@@ -34,6 +61,13 @@ public class RoomController {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+    /**
+     * Gets information about a specific room by its ID.
+     *
+     * @param id the ID of the room to retrieve
+     * @return a ResponseEntity containing a GetRoomResponse with the room's information,
+     *         or an HTTP status of 500 (Internal Server Error) if an exception occurs
+     */
     @GetMapping("/rooms/{id}")
     public ResponseEntity<GetRoomResponse> getRoom(@PathVariable final String id) {
         try {

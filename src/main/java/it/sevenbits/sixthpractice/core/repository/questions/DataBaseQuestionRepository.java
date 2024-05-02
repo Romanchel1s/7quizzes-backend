@@ -4,15 +4,29 @@ import it.sevenbits.sixthpractice.core.model.questions.QuestionAnswer;
 import it.sevenbits.sixthpractice.core.model.questions.QuestionWithOptions;
 import org.springframework.jdbc.core.JdbcOperations;
 
-import java.util.*;
-import java.sql.*;
-
+import java.sql.Array;
+import java.util.Dictionary;
+import java.util.Hashtable;
+import java.util.List;
+import java.util.Queue;
+import java.util.ArrayList;
+import java.util.NoSuchElementException;
+import java.util.LinkedList;
+/**
+ * DataBaseQuestionRepository is an implementation of the QuestionRepository interface
+ * that manages question-related data for games in a database context.
+ *
+ */
 public class DataBaseQuestionRepository implements QuestionRepository {
-    private static final int numberOfQuestions = 2;
+    private static final int NUMBER_OF_QUESTIONS = 4;
     private final JdbcOperations jdbcOperations;
     // roomId, questionId
     private final Dictionary<String, Queue<String>> gameQuestions;
-    public DataBaseQuestionRepository(JdbcOperations jdbcOperations) {
+    /**
+     * Constructs a DataBaseQuestionRepository with the specified JdbcOperations instance.
+     * @param jdbcOperations the JdbcOperations instance for database interactions
+     */
+    public DataBaseQuestionRepository(final JdbcOperations jdbcOperations) {
         this.jdbcOperations = jdbcOperations;
         this.gameQuestions = new Hashtable<>();
     }
@@ -43,7 +57,7 @@ public class DataBaseQuestionRepository implements QuestionRepository {
     }
 
     @Override
-    public QuestionWithOptions getQuestionById(String id) {
+    public QuestionWithOptions getQuestionById(final String id) {
         String sql = "SELECT q.questionid, q.questiontext, array_agg(a.answerid) AS answer_ids, array_agg(a.answertext) AS answer_texts\n" +
                 "FROM question q\n" +
                 "JOIN answer a ON q.questionid = a.questionid\n" +
@@ -70,14 +84,14 @@ public class DataBaseQuestionRepository implements QuestionRepository {
     }
 
     @Override
-    public QuestionWithOptions createQuestion(QuestionWithOptions question) {
+    public QuestionWithOptions createQuestion(final QuestionWithOptions question) {
         return null;
     }
 
 
 
     @Override
-    public String getNextQuestionId(String roomId) {
+    public String getNextQuestionId(final String roomId) {
         try {
             Queue<String> questionIdQueue = gameQuestions.get(roomId);
             return questionIdQueue.poll();
@@ -87,23 +101,23 @@ public class DataBaseQuestionRepository implements QuestionRepository {
     }
 
     @Override
-    public String getCorrectAnswerId(String id) {
+    public String getCorrectAnswerId(final String id) {
         String sql = "SELECT correctanswerid FROM question WHERE questionid = ?";
         return jdbcOperations.queryForObject(sql, new Object[]{id}, String.class);
     }
 
     @Override
-    public Integer getQuestionScore(String questionId) {
+    public Integer getQuestionScore(final String questionId) {
         String sql = "SELECT questionscore FROM question WHERE questionid = ?";
         return jdbcOperations.queryForObject(sql, new Object[]{questionId}, Integer.class);
     }
 
     @Override
-    public String selectQuestions(String roomId) {
+    public String selectQuestions(final String roomId) {
         Queue<String> questionIdQueue = new LinkedList<>();
         String sql = "SELECT questionid FROM question ORDER BY RANDOM() LIMIT ?";
 
-        List<String> questions = jdbcOperations.queryForList(sql, new Object[]{numberOfQuestions}, String.class);
+        List<String> questions = jdbcOperations.queryForList(sql, new Object[]{NUMBER_OF_QUESTIONS}, String.class);
         questionIdQueue.addAll(questions);
         gameQuestions.put(roomId, questionIdQueue);
         return "";

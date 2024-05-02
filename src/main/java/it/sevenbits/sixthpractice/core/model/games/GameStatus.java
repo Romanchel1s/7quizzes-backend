@@ -4,13 +4,23 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import it.sevenbits.sixthpractice.core.model.players.PlayerScore;
 
 import java.util.List;
-
+/**
+ * GameStatus represents the current status of a game.
+ */
 public class GameStatus {
     private String status;
     private String questionId;
     private int questionNumber;
     private int questionsCount;
     private List<PlayerScore> playersScore;
+    /**
+     * Constructs a GameStatus with the specified parameters.
+     * @param status the current status of the game (e.g., "IN_PROGRESS", "FINISHED")
+     * @param questionId the ID of the current question in the game
+     * @param questionNumber the number of the current question in the game
+     * @param questionsCount the total number of questions in the game
+     * @param playersScore the list of player scores in the game
+     */
     public GameStatus(@JsonProperty("status") final String status,
                       @JsonProperty("questionId") final String questionId,
                       @JsonProperty("questionNumber") final int questionNumber,

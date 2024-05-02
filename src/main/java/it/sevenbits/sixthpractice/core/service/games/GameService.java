@@ -6,7 +6,6 @@ import it.sevenbits.sixthpractice.core.model.questions.AnswerQuestionRequest;
 import it.sevenbits.sixthpractice.core.model.questions.AnswerQuestionResponse;
 import it.sevenbits.sixthpractice.core.model.questions.Question;
 import it.sevenbits.sixthpractice.core.model.questions.QuestionWithOptions;
-import it.sevenbits.sixthpractice.core.model.rooms.*;
 
 import java.sql.SQLException;
 import java.util.List;
@@ -20,6 +19,7 @@ public interface GameService {
      * Starts a new game session within the specified room.
      *
      * @param roomId The ID of the room where the game will be started.
+     * @param startGameRequest The request containing information about the game.
      * @return The first question to be presented in the game.
      */
     Question startGame(String roomId, StartGameRequest startGameRequest);
@@ -40,7 +40,17 @@ public interface GameService {
      * @return The response indicating whether the answer was correct and additional information.
      */
     AnswerQuestionResponse answerQuestion(String roomId, String questionId, AnswerQuestionRequest answer);
+    /**
+     * Retrieves all questions with options for a given room.
+     * @param roomId the ID of the room for which to retrieve questions
+     * @return a list of QuestionWithOptions objects representing all questions for the given room
+     * @throws SQLException if an error occurs while accessing the database
+     */
     List<QuestionWithOptions> getAllQuestion(String roomId) throws SQLException;
+    /**
+     * Retrieves the game status for a given room.
+     * @param roomId the ID of the room for which to retrieve the game status
+     * @return the current GameStatus for the specified room, or null if no game is found
+     */
     GameStatus getGameStatus(String roomId);
-
 }

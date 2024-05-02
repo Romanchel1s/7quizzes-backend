@@ -9,11 +9,23 @@ import org.springframework.jdbc.core.JdbcOperations;
 import java.sql.Array;
 import java.util.ArrayList;
 import java.util.List;
-
+/**
+ * DataBaseRoomRepository is a repository implementation for managing rooms in a database.
+ * It interacts with a database using JdbcOperations to perform CRUD (Create, Read, Update, Delete) operations
+ * on room-related data.
+ *
+ * This repository is intended to work with a database schema where room information is stored.
+ * It requires JdbcOperations to perform SQL queries and update operations.
+ */
 public class DataBaseRoomRepository implements RoomRepository {
     private final JdbcOperations jdbcOperations;
 
-    public DataBaseRoomRepository(JdbcOperations jdbcOperations) {
+    /**
+     * Constructs a DataBaseRoomRepository with a specified JdbcOperations instance.
+     *
+     * @param jdbcOperations the JdbcOperations instance to use for database interactions
+     */
+    public DataBaseRoomRepository(final JdbcOperations jdbcOperations) {
         this.jdbcOperations = jdbcOperations;
     }
 
@@ -29,7 +41,7 @@ public class DataBaseRoomRepository implements RoomRepository {
     }
 
     @Override
-    public GetRoomResponse getRoom(String id) {
+    public GetRoomResponse getRoom(final String id) {
         String sql = "SELECT r.roomid, r.roomname, array_agg(p.playerid) AS players " +
                 "FROM room r JOIN player p ON r.roomid = p.roomid " +
                 "WHERE r.roomid = ?" +
@@ -49,7 +61,7 @@ public class DataBaseRoomRepository implements RoomRepository {
     }
 
     @Override
-    public Room createRoom(Room room, String playerId) {
+    public Room createRoom(final Room room, final String playerId) {
         String roomId = room.getRoomId();
         String roomName = room.getRoomName();
         int rows = jdbcOperations.update(

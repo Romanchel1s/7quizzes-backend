@@ -22,12 +22,12 @@ public class SimpleRoomRepository implements RoomRepository {
     }
 
     @Override
-    public GetRoomResponse getRoom(String id) {
+    public GetRoomResponse getRoom(final String id) {
         return null;
     }
 
     @Override
-    public Room createRoom(Room room, String playerId) {
+    public Room createRoom(final Room room, final String playerId) {
         return null;
     }
 

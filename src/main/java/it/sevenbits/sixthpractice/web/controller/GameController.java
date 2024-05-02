@@ -1,8 +1,6 @@
 package it.sevenbits.sixthpractice.web.controller;
 
 import it.sevenbits.sixthpractice.core.model.games.GameStatus;
-import it.sevenbits.sixthpractice.core.model.players.Player;
-import it.sevenbits.sixthpractice.core.model.players.PlayerScore;
 import it.sevenbits.sixthpractice.core.model.games.StartGameRequest;
 import it.sevenbits.sixthpractice.core.model.questions.AnswerQuestionRequest;
 import it.sevenbits.sixthpractice.core.model.questions.AnswerQuestionResponse;
@@ -17,9 +15,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * Controller class for managing game-related endpoints within a room.
@@ -39,6 +34,14 @@ public class GameController {
     public GameController(final GameService gameService) {
         this.gameService = gameService;
     }
+    /**
+     * Get the status of the game for a specific room.
+     *
+     * @param roomId the ID of the room to get the game status for. It is extracted from the URL path.
+     * @return a ResponseEntity containing the GameStatus if successful, or an HTTP error response in case of an exception.
+     *
+     * @throws RuntimeException if an internal error occurs.
+     */
     @GetMapping("/game")
     public ResponseEntity<GameStatus> getStatus(@PathVariable final String roomId) {
         try {
@@ -52,11 +55,11 @@ public class GameController {
      * Starts a new game within the specified room.
      *
      * @param roomId The ID of the room where the game will be started.
+     * @param startGameRequest The request containing the player's name.
      * @return ResponseEntity containing the first question of the game.
      */
     @PostMapping("/game/start")
-    public ResponseEntity<Question> startGame(@PathVariable final String roomId,
-                                              @RequestBody final StartGameRequest startGameRequest) {
+    public ResponseEntity<Question> startGame(@PathVariable final String roomId, @RequestBody final StartGameRequest startGameRequest) {
         try {
             Question q = gameService.startGame(roomId, startGameRequest);
             return ResponseEntity.ok().body(q);
@@ -94,15 +97,6 @@ public class GameController {
                                                                  @RequestBody final AnswerQuestionRequest answer) {
         try {
             AnswerQuestionResponse q = gameService.answerQuestion(roomId, questionId, answer);
-            return ResponseEntity.ok().body(q);
-        } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-    }
-    @GetMapping("/game/question/all")
-    public ResponseEntity<List<QuestionWithOptions>> getAllQuestion(@PathVariable final String roomId) {
-        try {
-            List<QuestionWithOptions> q = gameService.getAllQuestion(roomId);
             return ResponseEntity.ok().body(q);
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);

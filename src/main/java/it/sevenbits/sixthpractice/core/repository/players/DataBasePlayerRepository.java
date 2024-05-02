@@ -1,15 +1,22 @@
 package it.sevenbits.sixthpractice.core.repository.players;
 
 import org.springframework.jdbc.core.JdbcOperations;
-
+/**
+ * DataBasePlayerRepository is an implementation of the PlayerRepository interface
+ * that uses JdbcOperations to interact with a database for player-related operations.
+ */
 public class DataBasePlayerRepository implements PlayerRepository {
     private final JdbcOperations jdbcOperations;
-
-    public DataBasePlayerRepository(JdbcOperations jdbcOperations) {
+    /**
+     * Constructs a DataBasePlayerRepository with the specified JdbcOperations instance.
+     * @param jdbcOperations the JdbcOperations instance for database interactions
+     *                       This parameter is required for performing operations on player data.
+     */
+    public DataBasePlayerRepository(final JdbcOperations jdbcOperations) {
         this.jdbcOperations = jdbcOperations;
     }
     @Override
-    public void updatePlayerScore(String playerId, int score) {
+    public void updatePlayerScore(final String playerId, final int score) {
         String sql = "UPDATE player SET score = ? WHERE playerid = ?";
 
         int rowsUpdated = jdbcOperations.update(sql, score, playerId);
@@ -19,7 +26,7 @@ public class DataBasePlayerRepository implements PlayerRepository {
         }
     }
     @Override
-    public int getPlayerScore(String playerId) {
+    public int getPlayerScore(final String playerId) {
         String sql = "SELECT score FROM player WHERE playerid = ?";
 
         return jdbcOperations.queryForObject(sql, (resultSet, i) -> {

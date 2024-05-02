@@ -29,7 +29,7 @@ public interface QuestionRepository {
     QuestionWithOptions createQuestion(QuestionWithOptions question);
     /**
      * Return the ID for the next question.
-     *
+     * @param roomId The ID of the room.
      * @return A unique identifier string for the next question.
      */
     String getNextQuestionId(String roomId);
@@ -47,5 +47,11 @@ public interface QuestionRepository {
      * @return The score value associated with the specified question.
      */
     Integer getQuestionScore(String questionId);
+    /**
+     * Selects questions for a given room.
+     * @param roomId the ID of the room for which questions are being selected
+     * @return a string representing the selected questions for the given room ID. The exact format
+     *         of the string depends on the implementation.
+     */
     String selectQuestions(String roomId);
 }

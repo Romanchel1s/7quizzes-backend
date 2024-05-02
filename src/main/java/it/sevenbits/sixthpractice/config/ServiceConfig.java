@@ -5,7 +5,6 @@ import it.sevenbits.sixthpractice.core.repository.players.PlayerRepository;
 import it.sevenbits.sixthpractice.core.repository.rooms.RoomRepository;
 import it.sevenbits.sixthpractice.core.repository.questions.QuestionRepository;
 import it.sevenbits.sixthpractice.core.service.games.GameService;
-import it.sevenbits.sixthpractice.core.service.games.SimpleGameService;
 import it.sevenbits.sixthpractice.core.service.games.TimeGameService;
 import it.sevenbits.sixthpractice.core.service.rooms.RoomService;
 import it.sevenbits.sixthpractice.core.service.rooms.SimpleRoomService;
@@ -22,6 +21,8 @@ public class ServiceConfig {
      *
      * @param roomRepository The repository for managing game rooms.
      * @param questionRepository The repository for managing questions.
+     * @param gameRepository The repository for managing games
+     * @param playerRepository The repository for managing players
      * @return An instance of SimpleGameService as the GameService bean.
      */
     @Bean
@@ -29,6 +30,12 @@ public class ServiceConfig {
                                    final GameRepository gameRepository, final PlayerRepository playerRepository) {
         return new TimeGameService(roomRepository, questionRepository, gameRepository, playerRepository);
     }
+    /**
+     * Creates a `RoomService` bean with the specified `RoomRepository` and `GameRepository`.
+     * @param roomRepository the `RoomRepository` instance used to manage room-related operations
+     * @param gameRepository the `GameRepository` instance used for game-related operations within rooms
+     * @return a `RoomService` bean for managing room-related operations
+     */
     @Bean
     public RoomService roomService(final RoomRepository roomRepository, final GameRepository gameRepository) {
         return new SimpleRoomService(roomRepository, gameRepository);

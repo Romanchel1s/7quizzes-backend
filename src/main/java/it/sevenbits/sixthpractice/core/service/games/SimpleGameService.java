@@ -63,7 +63,7 @@ public class SimpleGameService implements GameService {
     }
 
     @Override
-    public GameStatus getGameStatus(String roomId) {
+    public GameStatus getGameStatus(final String roomId) {
         return null;
     }
 }

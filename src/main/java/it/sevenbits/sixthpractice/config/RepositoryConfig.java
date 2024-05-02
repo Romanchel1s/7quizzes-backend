@@ -21,7 +21,7 @@ import org.springframework.jdbc.core.JdbcOperations;
 public class RepositoryConfig {
     /**
      * Defines a bean for the QuestionRepository.
-     *
+     * @param jdbcOperations The JDBC operations object.
      * @return An instance of SimpleQuestionRepository as the QuestionRepository bean.
      */
     @Bean
@@ -30,7 +30,7 @@ public class RepositoryConfig {
     }
     /**
      * Defines a bean for the GameRoomRepository.
-     *
+     * @param jdbcOperations The JDBC operations object.
      * @return An instance of SimpleGameRoomRepository as the GameRoomRepository bean.
      */
 
@@ -38,10 +38,20 @@ public class RepositoryConfig {
     public RoomRepository roomRepository(@Qualifier("quizzJdbcOperations") final JdbcOperations jdbcOperations) {
         return new DataBaseRoomRepository(jdbcOperations);
     }
+    /**
+     * Creates a `PlayerRepository` bean with the specified `JdbcOperations` instance.
+     * @param jdbcOperations the `JdbcOperations` instance to use for database interactions
+     * @return a `PlayerRepository` bean
+     */
     @Bean
     public PlayerRepository playerRepository(@Qualifier("quizzJdbcOperations") final JdbcOperations jdbcOperations) {
         return new DataBasePlayerRepository(jdbcOperations);
     }
+    /**
+     * Creates a `GameRepository` bean with the specified `JdbcOperations` instance.
+     * @param jdbcOperations the `JdbcOperations` instance to use for database interactions
+     * @return a `GameRepository` bean
+     */
     @Bean
     public GameRepository gameRepository(@Qualifier("quizzJdbcOperations") final JdbcOperations jdbcOperations) {
         return new DataBaseGameRepository(jdbcOperations);

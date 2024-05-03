@@ -19,7 +19,7 @@ public class AnswerQuestionResponse {
      */
     public AnswerQuestionResponse(
             @JsonProperty("correctAnswerId") final String correctAnswerId,
-            @JsonProperty("nextQuestionId") final String nextQuestionId,
+            @JsonProperty("questionId") final String nextQuestionId,
             @JsonProperty("totalScore") final int totalScore,
             @JsonProperty("questionScore") final int questionScore
     ) {

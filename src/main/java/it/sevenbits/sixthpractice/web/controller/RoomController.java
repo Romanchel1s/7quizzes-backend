@@ -4,6 +4,7 @@ import it.sevenbits.sixthpractice.core.model.rooms.CreateRoomRequest;
 import it.sevenbits.sixthpractice.core.model.rooms.CreateRoomResponse;
 import it.sevenbits.sixthpractice.core.model.rooms.GetRoomResponse;
 import it.sevenbits.sixthpractice.core.model.rooms.GetRoomsResponse;
+import it.sevenbits.sixthpractice.core.model.rooms.Room;
 import it.sevenbits.sixthpractice.core.service.rooms.RoomService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,6 +15,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PathVariable;
+
+import java.util.List;
+
 /**
  * RoomController handles RESTful endpoints for room-related operations such as retrieving all rooms,
  * creating a new room, and fetching information about a specific room.
@@ -37,9 +41,9 @@ public class RoomController {
      *         or an HTTP status of 500 (Internal Server Error) if an exception occurs
      */
     @GetMapping("/rooms")
-    public ResponseEntity<GetRoomsResponse> getRooms() {
+    public ResponseEntity<List<Room>> getRooms() {
         try {
-            GetRoomsResponse response = roomService.getRooms();
+            List<Room> response = roomService.getRooms();
             return ResponseEntity.ok().body(response);
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);

@@ -1,10 +1,12 @@
 package it.sevenbits.sixthpractice.core.service.rooms;
 
 import it.sevenbits.sixthpractice.core.model.rooms.CreateRoomRequest;
-import it.sevenbits.sixthpractice.core.model.rooms.GetRoomResponse;
-import it.sevenbits.sixthpractice.core.model.rooms.GetRoomsResponse;
+import it.sevenbits.sixthpractice.core.model.rooms.Room;
 import it.sevenbits.sixthpractice.core.model.rooms.CreateRoomResponse;
+import it.sevenbits.sixthpractice.core.model.rooms.GetRoomResponse;
 import it.sevenbits.sixthpractice.core.model.rooms.LeaveRoomRequest;
+
+import java.util.List;
 
 /**
  * The RoomService interface defines operations for managing rooms in the application.
@@ -24,7 +26,7 @@ public interface RoomService {
      *
      * @return a GetRoomsResponse object containing a list of all rooms
      */
-    GetRoomsResponse getRooms();
+    List<Room> getRooms();
     /**
      * Creates a new room.
      *

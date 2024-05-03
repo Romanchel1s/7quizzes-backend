@@ -35,9 +35,9 @@ public class SimpleRoomService implements RoomService {
         this.gameRepository = gameRepository;
     }
     @Override
-    public GetRoomsResponse getRooms() {
+    public List<Room> getRooms() {
         List<Room> rooms = roomRepository.getRooms();
-        return new GetRoomsResponse(rooms);
+        return rooms;
     }
 
     @Override

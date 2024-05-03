@@ -2,10 +2,7 @@ package it.sevenbits.sixthpractice.core.service.games;
 
 import it.sevenbits.sixthpractice.core.model.games.GameStatus;
 import it.sevenbits.sixthpractice.core.model.games.StartGameRequest;
-import it.sevenbits.sixthpractice.core.model.questions.AnswerQuestionRequest;
-import it.sevenbits.sixthpractice.core.model.questions.AnswerQuestionResponse;
-import it.sevenbits.sixthpractice.core.model.questions.Question;
-import it.sevenbits.sixthpractice.core.model.questions.QuestionWithOptions;
+import it.sevenbits.sixthpractice.core.model.questions.*;
 
 import java.sql.SQLException;
 import java.util.List;
@@ -53,4 +50,5 @@ public interface GameService {
      * @return the current GameStatus for the specified room, or null if no game is found
      */
     GameStatus getGameStatus(String roomId);
+    IncorrectAnswerQuestionResponse incorrectAnswerQuestion(String roomId);
 }

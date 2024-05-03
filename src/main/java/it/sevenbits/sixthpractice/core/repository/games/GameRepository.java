@@ -1,6 +1,8 @@
 package it.sevenbits.sixthpractice.core.repository.games;
 
 import it.sevenbits.sixthpractice.core.model.games.GameStatus;
+import it.sevenbits.sixthpractice.core.model.questions.IncorrectAnswerQuestionResponse;
+
 /**
  * The GameRepository interface defines operations for managing games in a data store.
  * It provides methods for creating games, retrieving game status, changing game status,
@@ -50,4 +52,6 @@ public interface GameRepository {
      */
     void updateQuestionNumber(String roomId);
     void changeGameQuestion(String roomId, String questionId);
+    String getCurrentQuestionId(String roomId);
+    IncorrectAnswerQuestionResponse incorrectAnswerQuestion(String roomId);
 }

@@ -2,10 +2,7 @@ package it.sevenbits.sixthpractice.core.service.games;
 
 import it.sevenbits.sixthpractice.core.model.games.GameStatus;
 import it.sevenbits.sixthpractice.core.model.games.StartGameRequest;
-import it.sevenbits.sixthpractice.core.model.questions.AnswerQuestionRequest;
-import it.sevenbits.sixthpractice.core.model.questions.AnswerQuestionResponse;
-import it.sevenbits.sixthpractice.core.model.questions.Question;
-import it.sevenbits.sixthpractice.core.model.questions.QuestionWithOptions;
+import it.sevenbits.sixthpractice.core.model.questions.*;
 import it.sevenbits.sixthpractice.core.repository.games.GameRepository;
 import it.sevenbits.sixthpractice.core.repository.players.PlayerRepository;
 import it.sevenbits.sixthpractice.core.repository.questions.QuestionRepository;
@@ -50,6 +47,10 @@ public class TimeGameService implements GameService {
     @Override
     public Question startGame(final String roomId, final StartGameRequest startGameRequest) {
         questionRepository.selectQuestions(roomId);
+        GameStatus gameStatus = gameRepository.getGameStatus(roomId);
+        if (gameStatus.getStatus().equals("IN_PROGRESS")) {
+            throw new RuntimeException("Game has already started");
+        }
         gameRepository.changeGameStatus(roomId, "IN_PROGRESS");
 
         taskScheduler.schedule(
@@ -74,7 +75,9 @@ public class TimeGameService implements GameService {
         GameStatus currentStatus = gameRepository.getGameStatus(roomId);
         int score = playerRepository.getPlayerScore(answer.getPlayerId());
         int questionScore = questionRepository.getQuestionScore(questionId);
-
+        if (currentStatus.getQuestionId() != questionId) {
+            throw new IllegalArgumentException("Question with provided id is not current question for the player");
+        }
         if (correctAnswerId.equals(answer.getAnswerId())) {
             score += questionScore;
             playerRepository.updatePlayerScore(answer.getPlayerId(), score);
@@ -97,5 +100,10 @@ public class TimeGameService implements GameService {
     @Override
     public GameStatus getGameStatus(final String roomId) {
         return gameRepository.getGameStatus(roomId);
+    }
+
+    @Override
+    public IncorrectAnswerQuestionResponse incorrectAnswerQuestion(String roomId) {
+        return gameRepository.incorrectAnswerQuestion(roomId);
     }
 }

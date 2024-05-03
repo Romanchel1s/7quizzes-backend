@@ -2,6 +2,7 @@ package it.sevenbits.sixthpractice.core.repository.games;
 
 import it.sevenbits.sixthpractice.core.model.games.GameStatus;
 import it.sevenbits.sixthpractice.core.model.players.PlayerScore;
+import it.sevenbits.sixthpractice.core.model.questions.IncorrectAnswerQuestionResponse;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcOperations;
 
@@ -80,10 +81,8 @@ public class DataBaseGameRepository implements GameRepository {
                 return new GameStatus(status, questionId, questionNumber, questionCount, playersList);
             }, roomId);
         } catch (EmptyResultDataAccessException e) {
-            // Если данных нет, обрабатываем исключение и возвращаем null или значение по умолчанию
             throw new IllegalArgumentException("Game with roomId " + roomId + " not found.");
         } catch (Exception e) {
-            // Обработка других исключений
             throw new RuntimeException("Ошибка при получении статуса игры", e);
         }
     }
@@ -108,6 +107,25 @@ public class DataBaseGameRepository implements GameRepository {
         if (rowsUpdated == 0) {
             throw new IllegalArgumentException("Game with roomId " + roomId + " not found.");
         }
+    }
+
+    @Override
+    public String getCurrentQuestionId(String roomId) {
+        String sql = "SELECT questionid FROM game WHERE roomid = ?";
+        return jdbcOperations.queryForObject(sql, (resultSet, i) -> {
+            String questionId = resultSet.getString("questionid");
+            return questionId;
+        }, roomId);
+    }
+
+    @Override
+    public IncorrectAnswerQuestionResponse incorrectAnswerQuestion(String roomId) {
+        String sql = "SELECT g.questionid, p.score FROM game g JOIN player p ON g.roomid = p.roomid WHERE g.roomid = ?";
+        return jdbcOperations.queryForObject(sql, (resultSet, i) -> {
+            String questionId = resultSet.getString("questionid");
+            int score = resultSet.getInt("score");
+            return new IncorrectAnswerQuestionResponse(questionId, score);
+        }, roomId);
     }
 
     @Override

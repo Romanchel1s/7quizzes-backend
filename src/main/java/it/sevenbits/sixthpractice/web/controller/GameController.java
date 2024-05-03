@@ -2,13 +2,12 @@ package it.sevenbits.sixthpractice.web.controller;
 
 import it.sevenbits.sixthpractice.core.model.games.GameStatus;
 import it.sevenbits.sixthpractice.core.model.games.StartGameRequest;
-import it.sevenbits.sixthpractice.core.model.questions.AnswerQuestionRequest;
-import it.sevenbits.sixthpractice.core.model.questions.AnswerQuestionResponse;
-import it.sevenbits.sixthpractice.core.model.questions.Question;
-import it.sevenbits.sixthpractice.core.model.questions.QuestionWithOptions;
+import it.sevenbits.sixthpractice.core.model.questions.*;
 import it.sevenbits.sixthpractice.core.service.games.GameService;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -47,6 +46,8 @@ public class GameController {
         try {
             GameStatus q = gameService.getGameStatus(roomId);
             return ResponseEntity.ok().body(q);
+        } catch (EmptyResultDataAccessException e) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
@@ -63,6 +64,12 @@ public class GameController {
         try {
             Question q = gameService.startGame(roomId, startGameRequest);
             return ResponseEntity.ok().body(q);
+        } catch (HttpMessageNotReadableException e) {
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        } catch (EmptyResultDataAccessException e) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }  catch (RuntimeException e) {
+            return new ResponseEntity<>(HttpStatus.CONFLICT);
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
@@ -79,6 +86,10 @@ public class GameController {
         try {
             QuestionWithOptions q = gameService.getQuestion(roomId, questionId);
             return ResponseEntity.ok().body(q);
+        } catch (HttpMessageNotReadableException e) {
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        } catch (EmptyResultDataAccessException e) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
@@ -92,12 +103,20 @@ public class GameController {
      * @return ResponseEntity containing the response to the answer submission.
      */
     @PostMapping("/game/question/{questionId}/answer")
-    public ResponseEntity<AnswerQuestionResponse> answerQuestion(@PathVariable final String roomId,
+    public ResponseEntity<?> answerQuestion(@PathVariable final String roomId,
                                                                  @PathVariable final String questionId,
                                                                  @RequestBody final AnswerQuestionRequest answer) {
         try {
             AnswerQuestionResponse q = gameService.answerQuestion(roomId, questionId, answer);
             return ResponseEntity.ok().body(q);
+        } catch (HttpMessageNotReadableException e) {
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        } catch (EmptyResultDataAccessException e) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        } catch (IllegalArgumentException e) {
+            IncorrectAnswerQuestionResponse incorrectAnswerQuestionResponse = gameService.incorrectAnswerQuestion(
+                    roomId);
+            return new ResponseEntity<>(HttpStatus.CONFLICT);
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }

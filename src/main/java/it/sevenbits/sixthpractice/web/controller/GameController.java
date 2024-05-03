@@ -109,10 +109,6 @@ public class GameController {
         try {
             AnswerQuestionResponse q = gameService.answerQuestion(roomId, questionId, answer);
             return ResponseEntity.ok().body(q);
-        } catch (HttpMessageNotReadableException e) {
-            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
-        } catch (EmptyResultDataAccessException e) {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         } catch (IllegalArgumentException e) {
             IncorrectAnswerQuestionResponse incorrectAnswerQuestionResponse = gameService.incorrectAnswerQuestion(
                     roomId);

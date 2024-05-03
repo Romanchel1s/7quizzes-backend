@@ -3,7 +3,7 @@ server:
 spring:
   datasource:
     seven-quizzes:
-      jdbcUrl: jdbc:postgresql://localhost:5432/seven_quizzes
-      username: seven_quizzes
+      jdbcUrl: jdbc:postgresql://localhost:5432/seven_quizzes3
+      username: seven_quizzes3
       password: seven_password
       driver-class-name: org.postgresql.Driver

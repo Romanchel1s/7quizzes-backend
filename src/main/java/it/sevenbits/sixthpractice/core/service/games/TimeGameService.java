@@ -2,7 +2,11 @@ package it.sevenbits.sixthpractice.core.service.games;
 
 import it.sevenbits.sixthpractice.core.model.games.GameStatus;
 import it.sevenbits.sixthpractice.core.model.games.StartGameRequest;
-import it.sevenbits.sixthpractice.core.model.questions.*;
+import it.sevenbits.sixthpractice.core.model.questions.Question;
+import it.sevenbits.sixthpractice.core.model.questions.QuestionWithOptions;
+import it.sevenbits.sixthpractice.core.model.questions.AnswerQuestionResponse;
+import it.sevenbits.sixthpractice.core.model.questions.AnswerQuestionRequest;
+import it.sevenbits.sixthpractice.core.model.questions.IncorrectAnswerQuestionResponse;
 import it.sevenbits.sixthpractice.core.repository.games.GameRepository;
 import it.sevenbits.sixthpractice.core.repository.players.PlayerRepository;
 import it.sevenbits.sixthpractice.core.repository.questions.QuestionRepository;
@@ -100,7 +104,7 @@ public class TimeGameService implements GameService {
     }
 
     @Override
-    public IncorrectAnswerQuestionResponse incorrectAnswerQuestion(String roomId) {
+    public IncorrectAnswerQuestionResponse incorrectAnswerQuestion(final String roomId) {
         return gameRepository.incorrectAnswerQuestion(roomId);
     }
 }

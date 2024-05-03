@@ -3,7 +3,6 @@ package it.sevenbits.sixthpractice.web.controller;
 import it.sevenbits.sixthpractice.core.model.rooms.CreateRoomRequest;
 import it.sevenbits.sixthpractice.core.model.rooms.CreateRoomResponse;
 import it.sevenbits.sixthpractice.core.model.rooms.GetRoomResponse;
-import it.sevenbits.sixthpractice.core.model.rooms.GetRoomsResponse;
 import it.sevenbits.sixthpractice.core.model.rooms.Room;
 import it.sevenbits.sixthpractice.core.service.rooms.RoomService;
 import org.springframework.dao.DuplicateKeyException;

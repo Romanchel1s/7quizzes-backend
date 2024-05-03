@@ -110,7 +110,7 @@ public class DataBaseGameRepository implements GameRepository {
     }
 
     @Override
-    public String getCurrentQuestionId(String roomId) {
+    public String getCurrentQuestionId(final String roomId) {
         String sql = "SELECT questionid FROM game WHERE roomid = ?";
         return jdbcOperations.queryForObject(sql, (resultSet, i) -> {
             String questionId = resultSet.getString("questionid");
@@ -119,7 +119,7 @@ public class DataBaseGameRepository implements GameRepository {
     }
 
     @Override
-    public IncorrectAnswerQuestionResponse incorrectAnswerQuestion(String roomId) {
+    public IncorrectAnswerQuestionResponse incorrectAnswerQuestion(final String roomId) {
         String sql = "SELECT g.questionid, p.score FROM game g JOIN player p ON g.roomid = p.roomid WHERE g.roomid = ?";
         return jdbcOperations.queryForObject(sql, (resultSet, i) -> {
             String questionId = resultSet.getString("questionid");

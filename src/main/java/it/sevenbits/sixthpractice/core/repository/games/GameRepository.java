@@ -51,7 +51,24 @@ public interface GameRepository {
      * @param roomId the ID of the room for which the question number is being updated
      */
     void updateQuestionNumber(String roomId);
+    /**
+     * Changes the current question in the game for a specified room.
+     * @param roomId the ID of the room for which the question is being changed
+     * @param questionId the ID of the new question
+     */
     void changeGameQuestion(String roomId, String questionId);
+
+    /**
+     * Gets current question id
+     * @param roomId the ID of the room
+     * @return the ID of the current question
+     */
     String getCurrentQuestionId(String roomId);
+
+    /**
+     * Incorrect answer
+     * @param roomId the ID of the room
+     * @return the response
+     */
     IncorrectAnswerQuestionResponse incorrectAnswerQuestion(String roomId);
 }

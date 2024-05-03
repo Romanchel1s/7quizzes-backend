@@ -3,7 +3,6 @@ package it.sevenbits.sixthpractice.core.service.rooms;
 import it.sevenbits.sixthpractice.core.model.players.Player;
 import it.sevenbits.sixthpractice.core.model.rooms.CreateRoomRequest;
 import it.sevenbits.sixthpractice.core.model.rooms.GetRoomResponse;
-import it.sevenbits.sixthpractice.core.model.rooms.GetRoomsResponse;
 import it.sevenbits.sixthpractice.core.model.rooms.CreateRoomResponse;
 import it.sevenbits.sixthpractice.core.model.rooms.LeaveRoomRequest;
 import it.sevenbits.sixthpractice.core.model.rooms.Room;

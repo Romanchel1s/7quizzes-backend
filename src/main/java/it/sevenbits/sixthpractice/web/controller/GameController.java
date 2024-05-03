@@ -2,7 +2,11 @@ package it.sevenbits.sixthpractice.web.controller;
 
 import it.sevenbits.sixthpractice.core.model.games.GameStatus;
 import it.sevenbits.sixthpractice.core.model.games.StartGameRequest;
-import it.sevenbits.sixthpractice.core.model.questions.*;
+import it.sevenbits.sixthpractice.core.model.questions.Question;
+import it.sevenbits.sixthpractice.core.model.questions.QuestionWithOptions;
+import it.sevenbits.sixthpractice.core.model.questions.AnswerQuestionResponse;
+import it.sevenbits.sixthpractice.core.model.questions.AnswerQuestionRequest;
+import it.sevenbits.sixthpractice.core.model.questions.IncorrectAnswerQuestionResponse;
 import it.sevenbits.sixthpractice.core.service.games.GameService;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.http.HttpStatus;

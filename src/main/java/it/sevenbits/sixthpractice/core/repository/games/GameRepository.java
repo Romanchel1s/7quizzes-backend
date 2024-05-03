@@ -49,4 +49,5 @@ public interface GameRepository {
      * @param roomId the ID of the room for which the question number is being updated
      */
     void updateQuestionNumber(String roomId);
+    void changeGameQuestion(String roomId, String questionId);
 }

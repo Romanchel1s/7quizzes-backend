@@ -57,6 +57,7 @@ public class TimeGameService implements GameService {
                 new Date(System.currentTimeMillis() + MILISECONDS * NUMBER_OF_QUESTIONS) // Через 30*4 секунд
         );
         Question firstQuestion = new Question(questionRepository.getNextQuestionId(roomId));
+        gameRepository.changeGameQuestion(roomId, firstQuestion.getQuestionId());
         gameRepository.updateQuestionNumber(roomId);
         return firstQuestion;
     }
@@ -84,6 +85,7 @@ public class TimeGameService implements GameService {
         }
 
         gameRepository.updateQuestionNumber(roomId);
+        gameRepository.changeGameQuestion(roomId, nextQuestionId);
         return new AnswerQuestionResponse(correctAnswerId, nextQuestionId, score, questionScore);
     }
 

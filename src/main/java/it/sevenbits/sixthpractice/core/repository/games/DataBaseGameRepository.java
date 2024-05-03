@@ -100,6 +100,17 @@ public class DataBaseGameRepository implements GameRepository {
     }
 
     @Override
+    public void changeGameQuestion(final String roomId, final String questionId) {
+        String sql = "UPDATE game SET questionid = ? WHERE roomid = ?";
+
+        int rowsUpdated = jdbcOperations.update(sql, questionId, roomId);
+
+        if (rowsUpdated == 0) {
+            throw new IllegalArgumentException("Game with roomId " + roomId + " not found.");
+        }
+    }
+
+    @Override
     public void updateQuestionNumber(final String roomId) {
         String sql = "UPDATE game SET questionnumber = questionnumber + 1 WHERE roomid = ?";
 

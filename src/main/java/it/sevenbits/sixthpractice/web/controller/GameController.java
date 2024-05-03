@@ -112,7 +112,7 @@ public class GameController {
         } catch (IllegalArgumentException e) {
             IncorrectAnswerQuestionResponse incorrectAnswerQuestionResponse = gameService.incorrectAnswerQuestion(
                     roomId);
-            return new ResponseEntity<>(HttpStatus.CONFLICT);
+            return new ResponseEntity<>(incorrectAnswerQuestionResponse, HttpStatus.CONFLICT);
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }

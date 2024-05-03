@@ -75,9 +75,6 @@ public class TimeGameService implements GameService {
         GameStatus currentStatus = gameRepository.getGameStatus(roomId);
         int score = playerRepository.getPlayerScore(answer.getPlayerId());
         int questionScore = questionRepository.getQuestionScore(questionId);
-        if (currentStatus.getQuestionId() != questionId) {
-            throw new IllegalArgumentException("Question with provided id is not current question for the player");
-        }
         if (correctAnswerId.equals(answer.getAnswerId())) {
             score += questionScore;
             playerRepository.updatePlayerScore(answer.getPlayerId(), score);

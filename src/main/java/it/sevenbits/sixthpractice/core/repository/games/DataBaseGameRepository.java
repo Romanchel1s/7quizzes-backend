@@ -62,7 +62,7 @@ public class DataBaseGameRepository implements GameRepository {
                 int questionCount = resultSet.getInt("question_count");
 
                 Array players = resultSet.getArray("player_id");
-                Array scores = resultSet.getArray("players_core");
+                Array scores = resultSet.getArray("player_score");
 
                 if (players == null || scores == null) {
                     return null;

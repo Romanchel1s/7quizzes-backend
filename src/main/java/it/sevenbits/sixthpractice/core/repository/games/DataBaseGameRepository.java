@@ -18,6 +18,11 @@ public class DataBaseGameRepository implements GameRepository {
     private final JdbcOperations jdbcOperations;
     private static final int NUMBER_OF_QUESTIONS = 4;
     private static final int QUESTION_NUMBER = 0;
+    private enum GameStatuses {
+        READY_TO_START,
+        IN_PROGRESS,
+        FINISHED
+    }
     /**
      * Constructs a DataBaseGameRepository with a specific JdbcOperations instance.
      *
@@ -33,9 +38,9 @@ public class DataBaseGameRepository implements GameRepository {
     }
     @Override
     public void createGame(final String roomId, final String questionId) {
-        String status = "READY_TO_START";
+        String status = GameStatuses.READY_TO_START.toString();
         int rows = jdbcOperations.update(
-                "INSERT INTO game (status, roomid, questionid, questionnumber, questioncount) " +
+                "INSERT INTO game (status, room_id, question_id, question_number, question_count) " +
                         "VALUES (?, ?, ?, ?, ?)",
                 status, roomId, questionId, QUESTION_NUMBER, NUMBER_OF_QUESTIONS
         );
@@ -43,33 +48,32 @@ public class DataBaseGameRepository implements GameRepository {
 
     @Override
     public GameStatus getGameStatus(final String roomId) {
-        String sql = "SELECT g.status, g.questionid, g.questionnumber, g.questioncount, " +
-                "array_agg(p.playerid) as playerid, array_agg(p.score) AS playerscore " +
-        "FROM game g JOIN player p on g.roomid = p.roomid " +
-        "WHERE g.roomid = ? " +
-        "GROUP BY g.roomid";
+        String sql = "SELECT g.status, g.question_id, g.question_number, g.question_count, " +
+                "array_agg(p.player_id) as player_id, array_agg(p.score) AS player_score " +
+        "FROM game g JOIN player p on g.room_id = p.room_id " +
+        "WHERE g.room_id = ? " +
+        "GROUP BY g.room_id";
 
         try {
             return jdbcOperations.queryForObject(sql, (resultSet, i) -> {
                 String status = resultSet.getString("status");
-                String questionId = resultSet.getString("questionid");
-                int questionNumber = resultSet.getInt("questionnumber");
-                int questionCount = resultSet.getInt("questioncount");
+                String questionId = resultSet.getString("question_id");
+                int questionNumber = resultSet.getInt("question_number");
+                int questionCount = resultSet.getInt("question_count");
 
-                // Проверяем массивы перед их использованием
-                Array players = resultSet.getArray("playerid");
-                Array scores = resultSet.getArray("playerscore");
+                Array players = resultSet.getArray("player_id");
+                Array scores = resultSet.getArray("players_core");
 
                 if (players == null || scores == null) {
-                    return null; // Если данные отсутствуют, возвращаем null
+                    return null;
                 }
 
                 String[] playerIds = (String[]) players.getArray();
                 Integer[] playerScoresWrapper = (Integer[]) scores.getArray();
 
-                // Преобразуем Integer[] в int[]
+
                 int[] playerScores = Arrays.stream(playerScoresWrapper)
-                        .mapToInt(Integer::intValue) // Распаковка Integer в int
+                        .mapToInt(Integer::intValue)
                         .toArray();
 
                 List<PlayerScore> playersList = new ArrayList<>();
@@ -89,7 +93,7 @@ public class DataBaseGameRepository implements GameRepository {
 
     @Override
     public void changeGameStatus(final String roomId, final String status) {
-        String sql = "UPDATE game SET status = ? WHERE roomid = ?";
+        String sql = "UPDATE game SET status = ? WHERE room_id = ?";
 
         int rowsUpdated = jdbcOperations.update(sql, status, roomId);
 
@@ -100,7 +104,7 @@ public class DataBaseGameRepository implements GameRepository {
 
     @Override
     public void changeGameQuestion(final String roomId, final String questionId) {
-        String sql = "UPDATE game SET questionid = ? WHERE roomid = ?";
+        String sql = "UPDATE game SET question_id = ? WHERE room_id = ?";
 
         int rowsUpdated = jdbcOperations.update(sql, questionId, roomId);
 
@@ -111,7 +115,7 @@ public class DataBaseGameRepository implements GameRepository {
 
     @Override
     public String getCurrentQuestionId(final String roomId) {
-        String sql = "SELECT questionid FROM game WHERE roomid = ?";
+        String sql = "SELECT question_id FROM game WHERE roomid = ?";
         return jdbcOperations.queryForObject(sql, (resultSet, i) -> {
             String questionId = resultSet.getString("questionid");
             return questionId;
@@ -120,9 +124,9 @@ public class DataBaseGameRepository implements GameRepository {
 
     @Override
     public IncorrectAnswerQuestionResponse incorrectAnswerQuestion(final String roomId) {
-        String sql = "SELECT g.questionid, p.score FROM game g JOIN player p ON g.roomid = p.roomid WHERE g.roomid = ?";
+        String sql = "SELECT g.question_id, p.score FROM game g JOIN player p ON g.room_id = p.room_id WHERE g.room_id = ?";
         return jdbcOperations.queryForObject(sql, (resultSet, i) -> {
-            String questionId = resultSet.getString("questionid");
+            String questionId = resultSet.getString("question_id");
             int score = resultSet.getInt("score");
             return new IncorrectAnswerQuestionResponse(questionId, score);
         }, roomId);
@@ -130,7 +134,7 @@ public class DataBaseGameRepository implements GameRepository {
 
     @Override
     public void updateQuestionNumber(final String roomId) {
-        String sql = "UPDATE game SET questionnumber = questionnumber + 1 WHERE roomid = ?";
+        String sql = "UPDATE game SET question_number = question_number + 1 WHERE room_id = ?";
 
         int rowsUpdated = jdbcOperations.update(sql, roomId);
 

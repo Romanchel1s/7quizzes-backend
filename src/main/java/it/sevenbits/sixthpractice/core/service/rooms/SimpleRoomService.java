@@ -35,15 +35,13 @@ public class SimpleRoomService implements RoomService {
     }
     @Override
     public List<Room> getRooms() {
-        List<Room> rooms = roomRepository.getRooms();
-        return rooms;
+        return roomRepository.getRooms();
     }
 
     @Override
     public CreateRoomResponse createRoom(final CreateRoomRequest createRoomRequest) {
         String roomId = UUID.randomUUID().toString();
-        Room room = roomRepository.createRoom(new Room(roomId, createRoomRequest.getRoomName()),
-                createRoomRequest.getPlayerId());
+        Room room = roomRepository.createRoom(roomId, createRoomRequest.getRoomName(), createRoomRequest.getPlayerId());
         gameRepository.createGame(roomId, "0");
         List<Player> players = List.of(new Player(createRoomRequest.getPlayerId()));
         return new CreateRoomResponse(room.getRoomId(), room.getRoomName(), players);

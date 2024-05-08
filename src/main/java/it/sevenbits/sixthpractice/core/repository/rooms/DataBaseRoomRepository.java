@@ -32,7 +32,7 @@ public class DataBaseRoomRepository implements RoomRepository {
     @Override
     public List<Room> getRooms() {
         return jdbcOperations.query(
-                "SELECT roomid, roomname FROM room",
+                "SELECT room_id, room_name FROM room",
                 (resultSet, i) -> {
                     String roomId = resultSet.getString(1);
                     String roomName = resultSet.getString(2);
@@ -42,13 +42,13 @@ public class DataBaseRoomRepository implements RoomRepository {
 
     @Override
     public GetRoomResponse getRoom(final String id) {
-        String sql = "SELECT r.roomid, r.roomname, array_agg(p.playerid) AS players " +
-                "FROM room r JOIN player p ON r.roomid = p.roomid " +
-                "WHERE r.roomid = ?" +
-                "GROUP BY r.roomid;";
+        String sql = "SELECT r.room_id, r.room_name, array_agg(p.player_id) AS players " +
+                "FROM room r JOIN player p ON r.room_id = p.room_id " +
+                "WHERE r.room_id = ?" +
+                "GROUP BY r.room_id;";
         return jdbcOperations.queryForObject(sql, (resultSet, i) -> {
-            String roomId = resultSet.getString("roomid");
-            String roomName = resultSet.getString("roomname");
+            String roomId = resultSet.getString("room_id");
+            String roomName = resultSet.getString("room_name");
             Array players = resultSet.getArray("players");
             String[] playerIds = (String[]) players.getArray();
             List<Player> playersList = new ArrayList<>();
@@ -61,22 +61,26 @@ public class DataBaseRoomRepository implements RoomRepository {
     }
 
     @Override
-    public Room createRoom(final Room room, final String playerId) {
-        String roomId = room.getRoomId();
-        String roomName = room.getRoomName();
+    public Room createRoom(String roomId, String roomName, final String playerId) {
         int rows = jdbcOperations.update(
-                "INSERT INTO room (roomid, roomname) VALUES (?, ?)",
+                "INSERT INTO room (room_id, room_name) VALUES (?, ?)",
                 roomId, roomName
         );
         int playerRows = jdbcOperations.update(
-                "INSERT INTO player (playerid, roomid, score) VALUES (?, ?, 0)",
+                "INSERT INTO player (player_id, room_id, score) VALUES (?, ?, 0)",
                 playerId, roomId
         );
         return new Room(roomId, roomName);
     }
 
     @Override
-    public void leaveRoom() {
+    public void leaveRoom(final String playerId) {
+        String sql = "UPDATE player SET room_id = NULL WHERE player_id = ?";
 
+        int rowsUpdated = jdbcOperations.update(sql, playerId);
+
+        if (rowsUpdated == 0) {
+            throw new IllegalArgumentException("Player with playerId " + playerId + " not found.");
+        }
     }
 }

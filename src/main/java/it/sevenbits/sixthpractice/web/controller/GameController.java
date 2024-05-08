@@ -52,8 +52,6 @@ public class GameController {
             return ResponseEntity.ok().body(q);
         } catch (EmptyResultDataAccessException e) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
     /**
@@ -74,51 +72,6 @@ public class GameController {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }  catch (RuntimeException e) {
             return new ResponseEntity<>(HttpStatus.CONFLICT);
-        } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-    }
-    /**
-     * Retrieves a specific question within the game for the specified room.
-     *
-     * @param roomId     The ID of the room where the game is being played.
-     * @param questionId The ID of the question to retrieve.
-     * @return ResponseEntity containing the question and its options.
-     */
-    @GetMapping("/game/question/{questionId}")
-    public ResponseEntity<QuestionWithOptions> getQuestion(@PathVariable final String roomId, @PathVariable final String questionId) {
-        try {
-            QuestionWithOptions q = gameService.getQuestion(roomId, questionId);
-            return ResponseEntity.ok().body(q);
-        } catch (HttpMessageNotReadableException e) {
-            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
-        } catch (EmptyResultDataAccessException e) {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-    }
-    /**
-     * Submits an answer to a specific question within the game.
-     *
-     * @param roomId      The ID of the room where the game is being played.
-     * @param questionId  The ID of the question being answered.
-     * @param answer      The answer submitted by the player.
-     * @return ResponseEntity containing the response to the answer submission.
-     */
-    @PostMapping("/game/question/{questionId}/answer")
-    public ResponseEntity<?> answerQuestion(@PathVariable final String roomId,
-                                                                 @PathVariable final String questionId,
-                                                                 @RequestBody final AnswerQuestionRequest answer) {
-        try {
-            AnswerQuestionResponse q = gameService.answerQuestion(roomId, questionId, answer);
-            return ResponseEntity.ok().body(q);
-        } catch (IllegalArgumentException e) {
-            IncorrectAnswerQuestionResponse incorrectAnswerQuestionResponse = gameService.incorrectAnswerQuestion(
-                    roomId);
-            return new ResponseEntity<>(incorrectAnswerQuestionResponse, HttpStatus.CONFLICT);
-        } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 }

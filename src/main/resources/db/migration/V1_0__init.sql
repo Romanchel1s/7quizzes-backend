@@ -1,42 +1,42 @@
 CREATE TABLE question (
-    questionid CHAR(36) NOT NULL,
-    questiontext VARCHAR NOT NULL,
-    correctanswerid CHAR(36) NOT NULL,
-    questionscore INTEGER NOT NULL,
-    PRIMARY KEY (questionid)
+    question_id CHAR(36) NOT NULL,
+    question_text VARCHAR NOT NULL,
+    correct_answer_id CHAR(36) NOT NULL,
+    question_score INTEGER NOT NULL,
+    PRIMARY KEY (question_id)
 );
 
 CREATE TABLE answer (
-    answerid char(36) PRIMARY KEY,
-    questionid char(36) NOT NULL,
-    FOREIGN KEY (questionid) REFERENCES question(questionid),
-    answertext varchar NOT NULL
+    answer_id char(36) PRIMARY KEY,
+    question_id char(36) NOT NULL,
+    FOREIGN KEY (question_id) REFERENCES question(question_id),
+    answer_text varchar NOT NULL
 );
 
 CREATE TABLE room (
-    roomid CHAR(36) NOT NULL,
-    roomname VARCHAR,
-    PRIMARY KEY (roomid)
+    room_id CHAR(36) NOT NULL,
+    room_name VARCHAR,
+    PRIMARY KEY (room_id)
 );
 
 CREATE TABLE game (
     status VARCHAR,
-    roomid CHAR(36) NOT NULL,
-    questionid VARCHAR,
-    questionnumber INTEGER,
-    questioncount INTEGER,
-    PRIMARY KEY (roomid),
-    CONSTRAINT game_roomid_fkey
-        FOREIGN KEY (roomid)
-        REFERENCES room(roomid)
+    room_id CHAR(36) NOT NULL,
+    question_id VARCHAR,
+    question_number INTEGER,
+    question_count INTEGER,
+    PRIMARY KEY (room_id),
+    CONSTRAINT game_room_id_fkey
+        FOREIGN KEY (room_id)
+        REFERENCES room(room_id)
 );
 
 CREATE TABLE player (
-    playerid CHAR(36) NOT NULL,
-    roomid CHAR(36),
+    player_id CHAR(36) NOT NULL,
+    room_id CHAR(36),
     score INTEGER,
-    PRIMARY KEY (playerid),
-    CONSTRAINT player_roomid_fkey
-        FOREIGN KEY (roomid)
-        REFERENCES room(roomid)
+    PRIMARY KEY (player_id),
+    CONSTRAINT player_room_id_fkey
+        FOREIGN KEY (room_id)
+        REFERENCES room(room_id)
 );

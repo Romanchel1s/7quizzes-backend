@@ -1,4 +1,4 @@
-INSERT INTO question (questionid, questiontext, correctanswerid, questionscore)
+INSERT INTO question (question_id, question_text, correct_answer_id, question_score)
 VALUES
   ('7bc94855-0596-46d8-8ce0-bafdb4fb8b08', 'What is the capital of France?', 'ef10fc39-751b-43dd-84fe-f50659bd2675', 10),
   ('309a3693-d136-4049-80ef-471e94ee00e1', 'What is 2 + 2?', '4f69945b-a75a-4cb0-9fae-e064a3bc10d2', 5),
@@ -6,7 +6,7 @@ VALUES
   ('114d75f5-cc1d-4386-9d3a-fef3c5007080', 'Who wrote "Hamlet"?', 'e2ae3fe0-1324-4e25-8937-6fb30f09b7dc', 20),
   ('54db744d-b8cf-46b8-8369-057d42481672', 'What is the chemical symbol for water?', '8378fa82-1717-4e75-bbe7-78d61649da56', 10);
 
-INSERT INTO answer (answerid, questionid, answertext)
+INSERT INTO answer (answer_id, question_id, answer_text)
 VALUES
   ('ef10fc39-751b-43dd-84fe-f50659bd2675', '7bc94855-0596-46d8-8ce0-bafdb4fb8b08', 'Paris'),
   ('ee8c3c00-755a-48d6-a756-fea2906afe69', '7bc94855-0596-46d8-8ce0-bafdb4fb8b08', 'London'),

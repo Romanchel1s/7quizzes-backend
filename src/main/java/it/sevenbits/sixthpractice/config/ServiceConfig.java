@@ -6,6 +6,8 @@ import it.sevenbits.sixthpractice.core.repository.rooms.RoomRepository;
 import it.sevenbits.sixthpractice.core.repository.questions.QuestionRepository;
 import it.sevenbits.sixthpractice.core.service.games.GameService;
 import it.sevenbits.sixthpractice.core.service.games.TimeGameService;
+import it.sevenbits.sixthpractice.core.service.questions.QuestionService;
+import it.sevenbits.sixthpractice.core.service.questions.SimpleQuestionService;
 import it.sevenbits.sixthpractice.core.service.rooms.RoomService;
 import it.sevenbits.sixthpractice.core.service.rooms.SimpleRoomService;
 import org.springframework.context.annotation.Bean;
@@ -39,5 +41,10 @@ public class ServiceConfig {
     @Bean
     public RoomService roomService(final RoomRepository roomRepository, final GameRepository gameRepository) {
         return new SimpleRoomService(roomRepository, gameRepository);
+    }
+    @Bean
+    public QuestionService questionService(final QuestionRepository questionRepository,
+                                           final PlayerRepository playerRepository, final GameRepository gameRepository) {
+        return new SimpleQuestionService(questionRepository, gameRepository, playerRepository);
     }
 }

@@ -33,13 +33,13 @@ public class DataBaseQuestionRepository implements QuestionRepository {
     @Override
     public List<QuestionWithOptions> getAllQuestions() {
         return jdbcOperations.query(
-                "SELECT q.questionid, q.questiontext, array_agg(a.answerid) AS answer_ids, array_agg(a.answertext) AS answer_texts\n" +
+                "SELECT q.question_id, q.question_text, array_agg(a.answer_id) AS answer_ids, array_agg(a.answer_text) AS answer_texts\n" +
                         "FROM question q\n" +
-                        "JOIN answer a ON q.questionid = a.questionid\n" +
-                        "GROUP BY q.questionid, q.questiontext;",
+                        "JOIN answer a ON q.question_id = a.question_id\n" +
+                        "GROUP BY q.question_id, q.question_text;",
                 (resultSet, i) -> {
-                    String questionId = resultSet.getString("questionid");
-                    String questionText = resultSet.getString("questiontext");
+                    String questionId = resultSet.getString("question_id");
+                    String questionText = resultSet.getString("question_text");
                     Array answerIdArray = resultSet.getArray("answer_ids");
                     Array answerTextArray = resultSet.getArray("answer_texts");
                     String[] answerIds = (String[]) answerIdArray.getArray();
@@ -58,15 +58,15 @@ public class DataBaseQuestionRepository implements QuestionRepository {
 
     @Override
     public QuestionWithOptions getQuestionById(final String id) {
-        String sql = "SELECT q.questionid, q.questiontext, array_agg(a.answerid) AS answer_ids, array_agg(a.answertext) AS answer_texts\n" +
+        String sql = "SELECT q.question_id, q.question_text, array_agg(a.answer_id) AS answer_ids, array_agg(a.answer_text) AS answer_texts\n" +
                 "FROM question q\n" +
-                "JOIN answer a ON q.questionid = a.questionid\n" +
-                "WHERE q.questionid = ?\n" +
-                "GROUP BY q.questionid, q.questiontext";
+                "JOIN answer a ON q.question_id = a.question_id\n" +
+                "WHERE q.question_id = ?\n" +
+                "GROUP BY q.question_id, q.question_text";
 
         return jdbcOperations.queryForObject(sql, (resultSet, i) -> {
-            String questionId = resultSet.getString("questionid");
-            String questionText = resultSet.getString("questiontext");
+            String questionId = resultSet.getString("question_id");
+            String questionText = resultSet.getString("question_text");
             Array answerIdArray = resultSet.getArray("answer_ids");
             Array answerTextArray = resultSet.getArray("answer_texts");
             String[] answerIds = (String[]) answerIdArray.getArray();
@@ -102,20 +102,20 @@ public class DataBaseQuestionRepository implements QuestionRepository {
 
     @Override
     public String getCorrectAnswerId(final String id) {
-        String sql = "SELECT correctanswerid FROM question WHERE questionid = ?";
+        String sql = "SELECT correct_answer_id FROM question WHERE question_id = ?";
         return jdbcOperations.queryForObject(sql, new Object[]{id}, String.class);
     }
 
     @Override
     public Integer getQuestionScore(final String questionId) {
-        String sql = "SELECT questionscore FROM question WHERE questionid = ?";
+        String sql = "SELECT question_score FROM question WHERE question_id = ?";
         return jdbcOperations.queryForObject(sql, new Object[]{questionId}, Integer.class);
     }
 
     @Override
     public String selectQuestions(final String roomId) {
         Queue<String> questionIdQueue = new LinkedList<>();
-        String sql = "SELECT questionid FROM question ORDER BY RANDOM() LIMIT ?";
+        String sql = "SELECT question_id FROM question ORDER BY RANDOM() LIMIT ?";
 
         List<String> questions = jdbcOperations.queryForList(sql, new Object[]{NUMBER_OF_QUESTIONS}, String.class);
         questionIdQueue.addAll(questions);

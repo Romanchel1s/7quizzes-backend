@@ -43,33 +43,8 @@ public class SimpleGameService implements GameService {
     }
 
     @Override
-    public QuestionWithOptions getQuestion(final String roomId, final String questionId) {
-        return questionRepository.getQuestionById(questionId);
-    }
-
-    @Override
-    public AnswerQuestionResponse answerQuestion(final String roomId, final String questionId, final AnswerQuestionRequest answer) {
-        String nextQuestionId = questionRepository.getNextQuestionId(roomId);
-        String correctAnswerId = questionRepository.getCorrectAnswerId(questionId);
-        int totalScore = playerScores.get(roomId);
-        if (correctAnswerId.equals(answer.getAnswerId())) {
-            totalScore += questionRepository.getQuestionScore(questionId);
-            playerScores.put(roomId, totalScore);
-        }
-        return new AnswerQuestionResponse(correctAnswerId, nextQuestionId, totalScore, questionRepository.getQuestionScore(questionId));
-    }
-    @Override
-    public List<QuestionWithOptions> getAllQuestion(final String roomId) throws SQLException {
-        return questionRepository.getAllQuestions();
-    }
-
-    @Override
     public GameStatus getGameStatus(final String roomId) {
         return null;
     }
 
-    @Override
-    public IncorrectAnswerQuestionResponse incorrectAnswerQuestion(final String roomId) {
-        return null;
-    }
 }

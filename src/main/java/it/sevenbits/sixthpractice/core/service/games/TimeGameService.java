@@ -30,7 +30,7 @@ public class TimeGameService implements GameService {
     private final QuestionRepository questionRepository;
     private final GameRepository gameRepository;
     private static final int NUMBER_OF_QUESTIONS = 4;
-    private static final int MILISECONDS = 30000;
+    private static final int MILLISECONDS = 30000;
     /**
      * Constructs a TimeGameService with the specified repositories.
      *
@@ -59,7 +59,7 @@ public class TimeGameService implements GameService {
 
         taskScheduler.schedule(
                 () -> gameRepository.changeGameStatus(roomId, "FINISHED"),
-                new Date(System.currentTimeMillis() + MILISECONDS * NUMBER_OF_QUESTIONS) // Через 30*4 секунд
+                new Date(System.currentTimeMillis() + MILLISECONDS * NUMBER_OF_QUESTIONS) // Через 30*4 секунд
         );
         Question firstQuestion = new Question(questionRepository.getNextQuestionId(roomId));
         gameRepository.changeGameQuestion(roomId, firstQuestion.getQuestionId());
@@ -68,43 +68,8 @@ public class TimeGameService implements GameService {
     }
 
     @Override
-    public QuestionWithOptions getQuestion(final String roomId, final String questionId) {
-        return questionRepository.getQuestionById(questionId);
-    }
-
-    @Override
-    public AnswerQuestionResponse answerQuestion(final String roomId, final String questionId, final AnswerQuestionRequest answer) {
-        String nextQuestionId = questionRepository.getNextQuestionId(roomId);
-        String correctAnswerId = questionRepository.getCorrectAnswerId(questionId);
-        GameStatus currentStatus = gameRepository.getGameStatus(roomId);
-        int score = playerRepository.getPlayerScore(answer.getPlayerId());
-        int questionScore = questionRepository.getQuestionScore(questionId);
-        if (correctAnswerId.equals(answer.getAnswerId())) {
-            score += questionScore;
-            playerRepository.updatePlayerScore(answer.getPlayerId(), score);
-        }
-
-        if (currentStatus.getQuestionNumber() == currentStatus.getQuestionsCount()) {
-            gameRepository.changeGameStatus(roomId, "FINISHED");
-        }
-
-        gameRepository.updateQuestionNumber(roomId);
-        gameRepository.changeGameQuestion(roomId, nextQuestionId);
-        return new AnswerQuestionResponse(correctAnswerId, nextQuestionId, score, questionScore);
-    }
-
-    @Override
-    public List<QuestionWithOptions> getAllQuestion(final String roomId) throws SQLException {
-        return questionRepository.getAllQuestions();
-    }
-
-    @Override
     public GameStatus getGameStatus(final String roomId) {
         return gameRepository.getGameStatus(roomId);
     }
 
-    @Override
-    public IncorrectAnswerQuestionResponse incorrectAnswerQuestion(final String roomId) {
-        return gameRepository.incorrectAnswerQuestion(roomId);
-    }
 }

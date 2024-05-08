@@ -17,7 +17,7 @@ public class DataBasePlayerRepository implements PlayerRepository {
     }
     @Override
     public void updatePlayerScore(final String playerId, final int score) {
-        String sql = "UPDATE player SET score = ? WHERE playerid = ?";
+        String sql = "UPDATE player SET score = ? WHERE player_id = ?";
 
         int rowsUpdated = jdbcOperations.update(sql, score, playerId);
 
@@ -27,7 +27,7 @@ public class DataBasePlayerRepository implements PlayerRepository {
     }
     @Override
     public int getPlayerScore(final String playerId) {
-        String sql = "SELECT score FROM player WHERE playerid = ?";
+        String sql = "SELECT score FROM player WHERE player_id = ?";
 
         return jdbcOperations.queryForObject(sql, (resultSet, i) -> {
             return resultSet.getInt("score");

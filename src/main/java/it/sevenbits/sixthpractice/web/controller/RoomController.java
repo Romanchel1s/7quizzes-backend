@@ -44,12 +44,8 @@ public class RoomController {
      */
     @GetMapping("/rooms")
     public ResponseEntity<List<Room>> getRooms() {
-        try {
-            List<Room> response = roomService.getRooms();
-            return ResponseEntity.ok().body(response);
-        } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+        List<Room> response = roomService.getRooms();
+        return ResponseEntity.ok().body(response);
     }
     /**
      * Creates a new room.
@@ -67,8 +63,6 @@ public class RoomController {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         } catch (DuplicateKeyException e) {
             return new ResponseEntity<>(HttpStatus.CONFLICT);
-        } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
     /**
@@ -85,8 +79,6 @@ public class RoomController {
             return ResponseEntity.ok().body(getRoomResponse);
         } catch (EmptyResultDataAccessException e) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        } catch (Exception e) {
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 }

@@ -27,10 +27,10 @@ public interface RoomRepository {
      * @param playerId the ID of the player who is creating or will be associated with the room
      * @return The newly created GameRoom object.
      */
-    Room createRoom(Room room, String playerId);
+    Room createRoom(String roomId, String roomName, String playerId);
 
     /**
      * Method for a player to leave the current room.
      */
-    void leaveRoom();
+    void leaveRoom(String playerId);
 }

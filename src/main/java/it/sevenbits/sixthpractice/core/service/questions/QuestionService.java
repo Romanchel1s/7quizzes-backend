@@ -8,6 +8,9 @@ import it.sevenbits.sixthpractice.core.model.questions.QuestionWithOptions;
 import java.sql.SQLException;
 import java.util.List;
 
+/**
+ * Question service
+ */
 public interface QuestionService {
     /**
      * Retrieves a specific question with options for the specified room and question ID.
@@ -33,5 +36,11 @@ public interface QuestionService {
      * @throws SQLException if an error occurs while accessing the database
      */
     List<QuestionWithOptions> getAllQuestion(String roomId) throws SQLException;
+
+    /**
+     * Incorrect answer for Question
+     * @param roomId roomId
+     * @return the response
+     */
     IncorrectAnswerQuestionResponse incorrectAnswerQuestion(String roomId);
 }

@@ -58,7 +58,8 @@ public class DataBaseQuestionRepository implements QuestionRepository {
 
     @Override
     public QuestionWithOptions getQuestionById(final String id) {
-        String sql = "SELECT q.question_id, q.question_text, array_agg(a.answer_id) AS answer_ids, array_agg(a.answer_text) AS answer_texts\n" +
+        String sql = "SELECT q.question_id, q.question_text, array_agg(a.answer_id) AS answer_ids," +
+                " array_agg(a.answer_text) AS answer_texts\n" +
                 "FROM question q\n" +
                 "JOIN answer a ON q.question_id = a.question_id\n" +
                 "WHERE q.question_id = ?\n" +

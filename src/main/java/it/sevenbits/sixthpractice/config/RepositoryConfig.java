@@ -4,7 +4,6 @@ import it.sevenbits.sixthpractice.core.repository.games.DataBaseGameRepository;
 import it.sevenbits.sixthpractice.core.repository.games.GameRepository;
 import it.sevenbits.sixthpractice.core.repository.players.DataBasePlayerRepository;
 import it.sevenbits.sixthpractice.core.repository.players.PlayerRepository;
-import it.sevenbits.sixthpractice.core.repository.questions.SimpleQuestionRepository;
 import it.sevenbits.sixthpractice.core.repository.rooms.DataBaseRoomRepository;
 import it.sevenbits.sixthpractice.core.repository.rooms.RoomRepository;
 import it.sevenbits.sixthpractice.core.repository.questions.DataBaseQuestionRepository;

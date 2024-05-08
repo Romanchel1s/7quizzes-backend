@@ -3,17 +3,11 @@ package it.sevenbits.sixthpractice.core.service.games;
 import it.sevenbits.sixthpractice.core.model.games.GameStatus;
 import it.sevenbits.sixthpractice.core.model.games.StartGameRequest;
 import it.sevenbits.sixthpractice.core.model.questions.Question;
-import it.sevenbits.sixthpractice.core.model.questions.QuestionWithOptions;
-import it.sevenbits.sixthpractice.core.model.questions.AnswerQuestionResponse;
-import it.sevenbits.sixthpractice.core.model.questions.AnswerQuestionRequest;
-import it.sevenbits.sixthpractice.core.model.questions.IncorrectAnswerQuestionResponse;
 import it.sevenbits.sixthpractice.core.repository.rooms.RoomRepository;
 import it.sevenbits.sixthpractice.core.repository.questions.QuestionRepository;
 
-import java.sql.SQLException;
 import java.util.Dictionary;
 import java.util.Hashtable;
-import java.util.List;
 
 /**
  * Implementation of the {@link GameService} interface providing basic game logic.

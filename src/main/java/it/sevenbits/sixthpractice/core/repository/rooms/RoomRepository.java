@@ -23,7 +23,8 @@ public interface RoomRepository {
     GetRoomResponse getRoom(String id);
     /**
      * Creates a new game room.
-     * @param room the room to be created, containing information about the new room
+     * @param roomId the room to be created, containing information about the new room
+     * @param roomName the name of the room
      * @param playerId the ID of the player who is creating or will be associated with the room
      * @return The newly created GameRoom object.
      */
@@ -31,6 +32,7 @@ public interface RoomRepository {
 
     /**
      * Method for a player to leave the current room.
+     * @param playerId the ID of the player
      */
     void leaveRoom(String playerId);
 }

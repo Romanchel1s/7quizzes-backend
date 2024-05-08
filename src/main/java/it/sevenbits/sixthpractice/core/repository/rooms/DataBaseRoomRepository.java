@@ -61,7 +61,7 @@ public class DataBaseRoomRepository implements RoomRepository {
     }
 
     @Override
-    public Room createRoom(String roomId, String roomName, final String playerId) {
+    public Room createRoom(final String roomId, final String roomName, final String playerId) {
         int rows = jdbcOperations.update(
                 "INSERT INTO room (room_id, room_name) VALUES (?, ?)",
                 roomId, roomName

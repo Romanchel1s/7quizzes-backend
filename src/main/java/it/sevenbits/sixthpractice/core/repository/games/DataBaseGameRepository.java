@@ -18,6 +18,10 @@ public class DataBaseGameRepository implements GameRepository {
     private final JdbcOperations jdbcOperations;
     private static final int NUMBER_OF_QUESTIONS = 4;
     private static final int QUESTION_NUMBER = 0;
+
+    /**
+     * Enum that contains all possible statuses of a game.
+     */
     private enum GameStatuses {
         READY_TO_START,
         IN_PROGRESS,

@@ -29,7 +29,7 @@ public class DBPlayerRepositoryTest {
 
         int actualScore = dataBasePlayerRepository.getPlayerScore(playerId);
 
-        String sql = "SELECT score FROM player WHERE playerid = ?";
+        String sql = "SELECT score FROM player WHERE player_id = ?";
 
         verify(mockJdbcOperations, times(1)).queryForObject(
                 eq(sql),

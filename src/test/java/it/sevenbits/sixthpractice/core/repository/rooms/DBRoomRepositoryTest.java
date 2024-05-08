@@ -28,10 +28,10 @@ public class DBRoomRepositoryTest {
 
         GetRoomResponse actualRoom = dataBaseRoomRepository.getRoom(roomId);
 
-        String sql = "SELECT r.roomid, r.roomname, array_agg(p.playerid) AS players " +
-                "FROM room r JOIN player p ON r.roomid = p.roomid " +
-                "WHERE r.roomid = ?" +
-                "GROUP BY r.roomid;";
+        String sql = "SELECT r.room_id, r.room_name, array_agg(p.player_id) AS players " +
+                "FROM room r JOIN player p ON r.room_id = p.room_id " +
+                "WHERE r.room_id = ?" +
+                "GROUP BY r.room_id;";
 
         verify(mockJdbcOperations, times(1)).queryForObject(
                 eq(sql),

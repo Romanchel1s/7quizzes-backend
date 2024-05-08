@@ -28,11 +28,11 @@ public class DBGameRepositoryTest {
 
         GameStatus actualGameSatus = dataBaseGameRepository.getGameStatus(roomId);
 
-        String sql = "SELECT g.status, g.questionid, g.questionnumber, g.questioncount, " +
-                "array_agg(p.playerid) as playerid, array_agg(p.score) AS playerscore " +
-                "FROM game g JOIN player p on g.roomid = p.roomid " +
-                "WHERE g.roomid = ? " +
-                "GROUP BY g.roomid";
+        String sql = "SELECT g.status, g.question_id, g.question_number, g.question_count, " +
+                "array_agg(p.player_id) as player_id, array_agg(p.score) AS player_score " +
+                "FROM game g JOIN player p on g.room_id = p.room_id " +
+                "WHERE g.room_id = ? " +
+                "GROUP BY g.room_id";
 
         verify(mockJdbcOperations, times(1)).queryForObject(
                 eq(sql),

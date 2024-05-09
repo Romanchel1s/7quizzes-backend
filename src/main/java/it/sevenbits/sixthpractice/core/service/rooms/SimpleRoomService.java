@@ -54,6 +54,6 @@ public class SimpleRoomService implements RoomService {
 
     @Override
     public void leaveRoom(final LeaveRoomRequest leaveRoomRequest) {
-
+        roomRepository.leaveRoom(leaveRoomRequest.getRoomId());
     }
 }

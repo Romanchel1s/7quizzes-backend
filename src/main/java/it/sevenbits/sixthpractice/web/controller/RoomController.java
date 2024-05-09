@@ -87,6 +87,11 @@ public class RoomController {
         }
     }
 
+    /**
+     * Leave Room
+     * @param leaveRoomRequest leave room request
+     * @return response
+     */
     @PostMapping("/rooms/leave")
     public ResponseEntity<?> leaveRoom(@RequestBody final LeaveRoomRequest leaveRoomRequest) {
         try {

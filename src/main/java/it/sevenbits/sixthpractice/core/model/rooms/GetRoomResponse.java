@@ -9,6 +9,7 @@ import java.util.List;
  */
 public class GetRoomResponse {
     private String roomId;
+    private String ownerId;
     private String roomName;
     private List<Player> players;
     /**
@@ -18,11 +19,16 @@ public class GetRoomResponse {
      * @param players the list of players in the room
      */
     public GetRoomResponse(@JsonProperty("roomId") final String roomId,
+                              @JsonProperty("ownerId") final String ownerId,
                               @JsonProperty("roomName") final String roomName,
                               @JsonProperty("players") final List<Player> players) {
         this.roomId = roomId;
         this.roomName = roomName;
         this.players = players;
+        this.ownerId = ownerId;
+    }
+    public String getOwnerId() {
+        return ownerId;
     }
     public String getRoomId() {
         return roomId;

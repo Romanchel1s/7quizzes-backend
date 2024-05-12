@@ -8,6 +8,8 @@ import it.sevenbits.sixthpractice.core.repository.rooms.DataBaseRoomRepository;
 import it.sevenbits.sixthpractice.core.repository.rooms.RoomRepository;
 import it.sevenbits.sixthpractice.core.repository.questions.DataBaseQuestionRepository;
 import it.sevenbits.sixthpractice.core.repository.questions.QuestionRepository;
+import it.sevenbits.sixthpractice.core.repository.users.DataBaseUserRepository;
+import it.sevenbits.sixthpractice.core.repository.users.UserRepository;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -56,4 +58,14 @@ public class RepositoryConfig {
     public GameRepository gameRepository(@Qualifier("quizzJdbcOperations") final JdbcOperations jdbcOperations) {
         return new DataBaseGameRepository(jdbcOperations);
     }
+    /**
+     * The method creates instance of users repository
+     * @param jdbcOperations the `JdbcOperations` instance to use for database interactions
+     * @return instance of the books repository
+     */
+    @Bean
+    public UserRepository userRepository(@Qualifier("quizzJdbcOperations") final JdbcOperations jdbcOperations) {
+        return new DataBaseUserRepository(jdbcOperations);
+    }
+
 }

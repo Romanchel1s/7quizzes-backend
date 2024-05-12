@@ -4,6 +4,7 @@ import it.sevenbits.sixthpractice.core.repository.games.GameRepository;
 import it.sevenbits.sixthpractice.core.repository.players.PlayerRepository;
 import it.sevenbits.sixthpractice.core.repository.rooms.RoomRepository;
 import it.sevenbits.sixthpractice.core.repository.questions.QuestionRepository;
+import it.sevenbits.sixthpractice.core.repository.users.UserRepository;
 import it.sevenbits.sixthpractice.core.service.games.GameService;
 import it.sevenbits.sixthpractice.core.service.games.TimeGameService;
 import it.sevenbits.sixthpractice.core.service.questions.QuestionService;
@@ -24,13 +25,12 @@ public class ServiceConfig {
      * @param roomRepository The repository for managing game rooms.
      * @param questionRepository The repository for managing questions.
      * @param gameRepository The repository for managing games
-     * @param playerRepository The repository for managing players
      * @return An instance of SimpleGameService as the GameService bean.
      */
     @Bean
     public GameService gameService(final RoomRepository roomRepository, final QuestionRepository questionRepository,
-                                   final GameRepository gameRepository, final PlayerRepository playerRepository) {
-        return new TimeGameService(roomRepository, questionRepository, gameRepository, playerRepository);
+                                   final GameRepository gameRepository, final UserRepository userRepository) {
+        return new TimeGameService(questionRepository, gameRepository, roomRepository, userRepository);
     }
     /**
      * Creates a `RoomService` bean with the specified `RoomRepository` and `GameRepository`.
@@ -39,12 +39,13 @@ public class ServiceConfig {
      * @return a `RoomService` bean for managing room-related operations
      */
     @Bean
-    public RoomService roomService(final RoomRepository roomRepository, final GameRepository gameRepository) {
-        return new SimpleRoomService(roomRepository, gameRepository);
+    public RoomService roomService(final RoomRepository roomRepository, final GameRepository gameRepository, final UserRepository userRepository) {
+        return new SimpleRoomService(roomRepository, gameRepository, userRepository);
     }
     @Bean
     public QuestionService questionService(final QuestionRepository questionRepository,
-                                           final PlayerRepository playerRepository, final GameRepository gameRepository) {
-        return new SimpleQuestionService(questionRepository, gameRepository, playerRepository);
+                                           final PlayerRepository playerRepository, final GameRepository gameRepository,
+                                           final UserRepository userRepository) {
+        return new SimpleQuestionService(questionRepository, gameRepository, playerRepository, userRepository);
     }
 }

@@ -28,7 +28,8 @@ public interface QuestionService {
      * @param answer     The player's answer to the question.
      * @return The response indicating whether the answer was correct and additional information.
      */
-    AnswerQuestionResponse answerQuestion(String roomId, String questionId, AnswerQuestionRequest answer);
+    AnswerQuestionResponse answerQuestion(String roomId, String questionId, AnswerQuestionRequest answer,
+                                          final String email);
     /**
      * Retrieves all questions with options for a given room.
      * @param roomId the ID of the room for which to retrieve questions

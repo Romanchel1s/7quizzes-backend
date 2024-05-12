@@ -8,6 +8,8 @@ import it.sevenbits.sixthpractice.core.model.rooms.LeaveRoomRequest;
 import it.sevenbits.sixthpractice.core.model.rooms.Room;
 import it.sevenbits.sixthpractice.core.repository.games.GameRepository;
 import it.sevenbits.sixthpractice.core.repository.rooms.RoomRepository;
+import it.sevenbits.sixthpractice.core.repository.users.UserRepository;
+import it.sevenbits.sixthpractice.web.controller.model.GetUserResponse;
 
 import java.util.List;
 import java.util.UUID;
@@ -20,6 +22,7 @@ import java.util.UUID;
 public class SimpleRoomService implements RoomService {
     private RoomRepository roomRepository;
     private GameRepository gameRepository;
+    private UserRepository userRepository;
     /**
      * Constructs a SimpleRoomService with specified RoomRepository and GameRepository instances.
      *
@@ -29,9 +32,10 @@ public class SimpleRoomService implements RoomService {
      * @param roomRepository the repository for managing room-related operations
      * @param gameRepository the repository for managing game-related operations within rooms
      */
-    public SimpleRoomService(final RoomRepository roomRepository, final GameRepository gameRepository) {
+    public SimpleRoomService(final RoomRepository roomRepository, final GameRepository gameRepository, final UserRepository userRepository) {
         this.roomRepository = roomRepository;
         this.gameRepository = gameRepository;
+        this.userRepository = userRepository;
     }
     @Override
     public List<Room> getRooms() {
@@ -39,12 +43,14 @@ public class SimpleRoomService implements RoomService {
     }
 
     @Override
-    public CreateRoomResponse createRoom(final CreateRoomRequest createRoomRequest) {
+    public CreateRoomResponse createRoom(final CreateRoomRequest createRoomRequest, String email) {
+        GetUserResponse user = userRepository.getUserInfoByEmail(email);
+        String ownerId = user.getPlayerId();
         String roomId = UUID.randomUUID().toString();
-        Room room = roomRepository.createRoom(roomId, createRoomRequest.getRoomName(), createRoomRequest.getPlayerId());
+        Room room = roomRepository.createRoom(roomId, createRoomRequest.getRoomName(), ownerId);
         gameRepository.createGame(roomId, "0");
-        List<Player> players = List.of(new Player(createRoomRequest.getPlayerId()));
-        return new CreateRoomResponse(room.getRoomId(), room.getRoomName(), players);
+        List<Player> players = List.of(new Player(ownerId));
+        return new CreateRoomResponse(room.getRoomId(),ownerId, room.getRoomName(), players);
     }
 
     @Override

@@ -16,7 +16,7 @@ public interface GameService {
      * @param startGameRequest The request containing information about the game.
      * @return The first question to be presented in the game.
      */
-    Question startGame(String roomId, StartGameRequest startGameRequest);
+    Question startGame(String roomId, String email);
     /**
      * Retrieves the game status for a given room.
      * @param roomId the ID of the room for which to retrieve the game status

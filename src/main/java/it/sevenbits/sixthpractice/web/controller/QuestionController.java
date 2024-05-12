@@ -5,16 +5,13 @@ import it.sevenbits.sixthpractice.core.model.questions.AnswerQuestionResponse;
 import it.sevenbits.sixthpractice.core.model.questions.IncorrectAnswerQuestionResponse;
 import it.sevenbits.sixthpractice.core.model.questions.QuestionWithOptions;
 import it.sevenbits.sixthpractice.core.service.questions.QuestionService;
+import it.sevenbits.sixthpractice.web.controller.security.AuthRoleRequired;
+import it.sevenbits.sixthpractice.web.controller.security.UserCredentials;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * Controller class for managing game-related endpoints within a room.
@@ -40,6 +37,8 @@ public class QuestionController {
      * @return ResponseEntity containing the question and its options.
      */
     @GetMapping("/game/question/{questionId}")
+    @ResponseBody
+    @AuthRoleRequired("USER")
     public ResponseEntity<QuestionWithOptions> getQuestion(@PathVariable final String roomId, @PathVariable final String questionId) {
         try {
             QuestionWithOptions q = questionService.getQuestion(roomId, questionId);
@@ -59,11 +58,14 @@ public class QuestionController {
      * @return ResponseEntity containing the response to the answer submission.
      */
     @PostMapping("/game/question/{questionId}/answer")
-    public ResponseEntity<?> answerQuestion(@PathVariable final String roomId,
+    @ResponseBody
+    @AuthRoleRequired("USER")
+    public ResponseEntity<?> answerQuestion(UserCredentials userCredentials,
+                                            @PathVariable final String roomId,
                                             @PathVariable final String questionId,
                                             @RequestBody final AnswerQuestionRequest answer) {
         try {
-            AnswerQuestionResponse q = questionService.answerQuestion(roomId, questionId, answer);
+            AnswerQuestionResponse q = questionService.answerQuestion(roomId, questionId, answer, userCredentials.getEmail());
             return ResponseEntity.ok().body(q);
         } catch (IllegalArgumentException e) {
             IncorrectAnswerQuestionResponse incorrectAnswerQuestionResponse = questionService.incorrectAnswerQuestion(

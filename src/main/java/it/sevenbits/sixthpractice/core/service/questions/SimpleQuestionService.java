@@ -8,6 +8,7 @@ import it.sevenbits.sixthpractice.core.model.questions.QuestionWithOptions;
 import it.sevenbits.sixthpractice.core.repository.games.GameRepository;
 import it.sevenbits.sixthpractice.core.repository.players.PlayerRepository;
 import it.sevenbits.sixthpractice.core.repository.questions.QuestionRepository;
+import it.sevenbits.sixthpractice.core.repository.users.UserRepository;
 
 import java.sql.SQLException;
 import java.util.List;
@@ -16,6 +17,7 @@ public class SimpleQuestionService implements QuestionService {
     private final PlayerRepository playerRepository;
     private final QuestionRepository questionRepository;
     private final GameRepository gameRepository;
+    private final UserRepository userRepository;
     /**
      * Constructs a TimeGameService with the specified repositories.
      *
@@ -24,10 +26,12 @@ public class SimpleQuestionService implements QuestionService {
      * @param playerRepository   The repository for managing players.
      */
     public SimpleQuestionService(final QuestionRepository questionRepository,
-                           final GameRepository gameRepository, final PlayerRepository playerRepository) {
+                           final GameRepository gameRepository, final PlayerRepository playerRepository,
+                                 final UserRepository userRepository) {
         this.questionRepository = questionRepository;
         this.gameRepository = gameRepository;
         this.playerRepository = playerRepository;
+        this.userRepository = userRepository;
     }
     @Override
     public QuestionWithOptions getQuestion(final String roomId, final String questionId) {
@@ -35,15 +39,17 @@ public class SimpleQuestionService implements QuestionService {
     }
 
     @Override
-    public AnswerQuestionResponse answerQuestion(final String roomId, final String questionId, final AnswerQuestionRequest answer) {
+    public AnswerQuestionResponse answerQuestion(final String roomId, final String questionId,
+                                                 final AnswerQuestionRequest answer, final String email) {
+        String playerId = userRepository.getUserInfoByEmail(email).getPlayerId();
         String nextQuestionId = questionRepository.getNextQuestionId(roomId);
         String correctAnswerId = questionRepository.getCorrectAnswerId(questionId);
         GameStatus currentStatus = gameRepository.getGameStatus(roomId);
-        int score = playerRepository.getPlayerScore(answer.getPlayerId());
+        int score = playerRepository.getPlayerScore(playerId);
         int questionScore = questionRepository.getQuestionScore(questionId);
         if (correctAnswerId.equals(answer.getAnswerId())) {
             score += questionScore;
-            playerRepository.updatePlayerScore(answer.getPlayerId(), score);
+            playerRepository.updatePlayerScore(playerId, score);
         }
 
         if (currentStatus.getQuestionNumber() == currentStatus.getQuestionsCount()) {

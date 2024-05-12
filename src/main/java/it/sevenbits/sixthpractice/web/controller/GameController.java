@@ -4,16 +4,13 @@ import it.sevenbits.sixthpractice.core.model.games.GameStatus;
 import it.sevenbits.sixthpractice.core.model.games.StartGameRequest;
 import it.sevenbits.sixthpractice.core.model.questions.Question;
 import it.sevenbits.sixthpractice.core.service.games.GameService;
+import it.sevenbits.sixthpractice.web.controller.security.AuthRoleRequired;
+import it.sevenbits.sixthpractice.web.controller.security.UserCredentials;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * Controller class for managing game-related endpoints within a room.
@@ -41,7 +38,10 @@ public class GameController {
      *
      * @throws RuntimeException if an internal error occurs.
      */
+
     @GetMapping("/game")
+    @ResponseBody
+    @AuthRoleRequired("USER")
     public ResponseEntity<GameStatus> getStatus(@PathVariable final String roomId) {
         try {
             GameStatus q = gameService.getGameStatus(roomId);
@@ -54,13 +54,15 @@ public class GameController {
      * Starts a new game within the specified room.
      *
      * @param roomId The ID of the room where the game will be started.
-     * @param startGameRequest The request containing the player's name.
      * @return ResponseEntity containing the first question of the game.
      */
     @PostMapping("/game/start")
-    public ResponseEntity<Question> startGame(@PathVariable final String roomId, @RequestBody final StartGameRequest startGameRequest) {
+    @ResponseBody
+    @AuthRoleRequired("USER")
+    public ResponseEntity<Question> startGame(@PathVariable final String roomId, final UserCredentials userCredentials) {
         try {
-            Question q = gameService.startGame(roomId, startGameRequest);
+            String email = userCredentials.getEmail();
+            Question q = gameService.startGame(roomId, email);
             return ResponseEntity.ok().body(q);
         } catch (HttpMessageNotReadableException e) {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);

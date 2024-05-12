@@ -8,16 +8,13 @@ import java.util.Objects;
  */
 public class AnswerQuestionRequest {
     private String answerId;
-    private String playerId;
     /**
      * Constructs an AnswerQuestionRequest object with the provided answer ID.
      *
      * @param answerId The ID of the selected answer.
-     * @param playerId The ID of the player.
      */
-    public AnswerQuestionRequest(@JsonProperty("answerId") final String answerId, @JsonProperty("playerId") final String playerId) {
+    public AnswerQuestionRequest(@JsonProperty("answerId") final String answerId) {
         this.answerId = answerId;
-        this.playerId = playerId;
     }
     /**
      * Retrieves the ID of the selected answer.
@@ -26,9 +23,6 @@ public class AnswerQuestionRequest {
      */
     public String getAnswerId() {
         return answerId;
-    }
-    public String getPlayerId() {
-        return playerId;
     }
     @Override
     public boolean equals(final Object o) {

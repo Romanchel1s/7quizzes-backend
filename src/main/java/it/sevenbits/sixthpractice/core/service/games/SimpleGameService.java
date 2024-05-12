@@ -29,7 +29,7 @@ public class SimpleGameService implements GameService {
         this.playerScores = new Hashtable<>();
     }
     @Override
-    public Question startGame(final String roomId, final StartGameRequest startGameRequest) {
+    public Question startGame(final String roomId, final String email) {
         questionRepository.selectQuestions(roomId);
         playerScores.put(roomId, 0);
         Question firstQuestion = new Question(questionRepository.getNextQuestionId(roomId));

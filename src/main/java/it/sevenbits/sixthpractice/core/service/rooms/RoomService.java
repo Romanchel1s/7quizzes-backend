@@ -37,7 +37,7 @@ public interface RoomService {
      * @param createRoomRequest the request containing details to create the room
      * @return a CreateRoomResponse object with the details of the newly created room
      */
-    CreateRoomResponse createRoom(CreateRoomRequest createRoomRequest);
+    CreateRoomResponse createRoom(CreateRoomRequest createRoomRequest, String email);
     /**
      * Gets information about a specific room by its ID.
      *

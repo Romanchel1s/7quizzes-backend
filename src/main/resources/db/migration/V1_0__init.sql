@@ -15,6 +15,7 @@ CREATE TABLE answer (
 
 CREATE TABLE room (
     room_id CHAR(36) NOT NULL,
+    owner_id char(36) NOT NULL,
     room_name VARCHAR,
     PRIMARY KEY (room_id)
 );

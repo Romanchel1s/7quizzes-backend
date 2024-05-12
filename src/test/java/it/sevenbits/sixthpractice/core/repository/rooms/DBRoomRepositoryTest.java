@@ -28,7 +28,7 @@ public class DBRoomRepositoryTest {
 
         GetRoomResponse actualRoom = dataBaseRoomRepository.getRoom(roomId);
 
-        String sql = "SELECT r.room_id, r.room_name, array_agg(p.player_id) AS players " +
+        String sql = "SELECT r.room_id, r.owner_id, r.room_name, array_agg(p.player_id) AS players " +
                 "FROM room r JOIN player p ON r.room_id = p.room_id " +
                 "WHERE r.room_id = ?" +
                 "GROUP BY r.room_id;";

@@ -11,7 +11,7 @@ public class Token {
     private final String token;
 
     @JsonCreator
-    public Token(@JsonProperty("token") String token) {
+    public Token(@JsonProperty("accessToken") String token) {
         this.token = token;
     }
 

@@ -5,6 +5,7 @@ import it.sevenbits.sixthpractice.core.model.rooms.Room;
 import it.sevenbits.sixthpractice.core.model.rooms.CreateRoomResponse;
 import it.sevenbits.sixthpractice.core.model.rooms.GetRoomResponse;
 import it.sevenbits.sixthpractice.core.model.rooms.LeaveRoomRequest;
+import it.sevenbits.sixthpractice.web.controller.security.UserCredentials;
 
 import java.util.List;
 
@@ -53,8 +54,6 @@ public interface RoomService {
      *
      * This method allows a user to leave a room based on the provided request. It might interact
      * with a data store to update the room's state or perform other cleanup operations.
-     *
-     * @param leaveRoomRequest the request containing details of the room and user leaving
      */
-    void leaveRoom(LeaveRoomRequest leaveRoomRequest);
+    void leaveRoom(UserCredentials userCredentials);
 }

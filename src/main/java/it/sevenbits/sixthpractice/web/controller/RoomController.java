@@ -93,9 +93,9 @@ public class RoomController {
     @PostMapping("/rooms/leave")
     @ResponseBody
     @AuthRoleRequired("USER")
-    public ResponseEntity<?> leaveRoom(@RequestBody final LeaveRoomRequest leaveRoomRequest) {
+    public ResponseEntity<?> leaveRoom(final UserCredentials userCredentials) {
         try {
-            roomService.leaveRoom(leaveRoomRequest);
+            roomService.leaveRoom(userCredentials);
             return new ResponseEntity<>(HttpStatus.OK);
         } catch (IllegalArgumentException e) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);

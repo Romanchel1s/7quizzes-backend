@@ -10,6 +10,7 @@ import it.sevenbits.sixthpractice.core.repository.games.GameRepository;
 import it.sevenbits.sixthpractice.core.repository.rooms.RoomRepository;
 import it.sevenbits.sixthpractice.core.repository.users.UserRepository;
 import it.sevenbits.sixthpractice.web.controller.model.GetUserResponse;
+import it.sevenbits.sixthpractice.web.controller.security.UserCredentials;
 
 import java.util.List;
 import java.util.UUID;
@@ -59,7 +60,8 @@ public class SimpleRoomService implements RoomService {
     }
 
     @Override
-    public void leaveRoom(final LeaveRoomRequest leaveRoomRequest) {
-        roomRepository.leaveRoom(leaveRoomRequest.getRoomId());
+    public void leaveRoom(final UserCredentials userCredentials) {
+        GetUserResponse user = userRepository.getUserInfoByEmail(userCredentials.getEmail());
+        roomRepository.leaveRoom(user.getPlayerId());
     }
 }

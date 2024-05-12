@@ -19,6 +19,16 @@ public class LoginService {
 
     public User login(SignInRequest signInRequest) {
         User user = users.findByUserEmail(signInRequest.getEmail());
+
+        if (user == null) {
+            throw new LoginFailedException("User not found");
+        }
+
+
+
+        if (!passwordEncoder.matches(signInRequest.getPassword(), user.getPassword())) {
+            throw new LoginFailedException("Wrong password");
+        }
         return new User(user.getEmail(), user.getRoles());
     }
 

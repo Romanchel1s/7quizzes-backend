@@ -11,7 +11,14 @@ import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PathVariable;
+
 
 /**
  * Controller class for managing game-related endpoints within a room.
@@ -52,6 +59,7 @@ public class QuestionController {
     /**
      * Submits an answer to a specific question within the game.
      *
+     * @param userCredentials The credentials of the user who submitted the answer.
      * @param roomId      The ID of the room where the game is being played.
      * @param questionId  The ID of the question being answered.
      * @param answer      The answer submitted by the player.
@@ -60,7 +68,7 @@ public class QuestionController {
     @PostMapping("/game/question/{questionId}/answer")
     @ResponseBody
     @AuthRoleRequired("USER")
-    public ResponseEntity<?> answerQuestion(UserCredentials userCredentials,
+    public ResponseEntity<?> answerQuestion(final UserCredentials userCredentials,
                                             @PathVariable final String roomId,
                                             @PathVariable final String questionId,
                                             @RequestBody final AnswerQuestionRequest answer) {

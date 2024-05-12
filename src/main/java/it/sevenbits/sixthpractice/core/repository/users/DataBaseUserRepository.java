@@ -6,20 +6,28 @@ import it.sevenbits.sixthpractice.web.controller.model.GetUserResponse;
 import org.springframework.dao.IncorrectResultSizeDataAccessException;
 import org.springframework.jdbc.core.JdbcOperations;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
+/**
+ * Implementation of UserRepository using a database.
+ */
 public class DataBaseUserRepository implements UserRepository {
     private final JdbcOperations jdbcOperations;
-    private final String ROLE = "role";
-    private final String USERNAME = "username";
-    private final String PASSWORD = "password";
 
+    /**
+     * Constructs a new DataBaseUserRepository with the provided JdbcOperations.
+     *
+     * @param jdbcOperations The JdbcOperations to perform database operations.
+     */
     public DataBaseUserRepository(final JdbcOperations jdbcOperations) {
         this.jdbcOperations = jdbcOperations;
     }
 
     @Override
-    public User findByUserEmail(String email) {
+    public User findByUserEmail(final String email) {
         Map<String, Object> rawUser;
 
         try {
@@ -28,7 +36,7 @@ public class DataBaseUserRepository implements UserRepository {
                             " WHERE u.enabled = true AND u.email = ?",
                     email
             );
-        } catch (IncorrectResultSizeDataAccessException e){
+        } catch (IncorrectResultSizeDataAccessException e) {
             return null;
         }
 
@@ -37,13 +45,13 @@ public class DataBaseUserRepository implements UserRepository {
                 "SELECT email, role FROM user_roles" +
                         " WHERE email = ?",
                 resultSet -> {
-                    String role = resultSet.getString(ROLE);
+                    String role = resultSet.getString("role");
                     roles.add(role);
                 },
                 email
         );
 
-        String password = String.valueOf(rawUser.get(PASSWORD));
+        String password = String.valueOf(rawUser.get("password"));
         return new User(email, password, roles);
     }
 
@@ -74,7 +82,8 @@ public class DataBaseUserRepository implements UserRepository {
     }
 
     @Override
-    public User addUser(String username, String hashPassword, List<String> roles, String email) {
+    public User addUser(final String username, final String hashPassword,
+                        final List<String> roles, final String email) {
         String playerId = UUID.randomUUID().toString();
 
         int playerRows = jdbcOperations.update(
@@ -98,7 +107,7 @@ public class DataBaseUserRepository implements UserRepository {
     }
 
     @Override
-    public GetUserResponse getUserInfoByEmail(String email) {
+    public GetUserResponse getUserInfoByEmail(final String email) {
         String sql = "SELECT u.player_id AS playerId, " +
                 "u.username AS name, " +
                 "ARRAY_AGG(ur.role) AS roles " +
@@ -120,7 +129,7 @@ public class DataBaseUserRepository implements UserRepository {
     }
 
     @Override
-    public GetUserResponse getUserInfoById(String id) {
+    public GetUserResponse getUserInfoById(final String id) {
         String sql = "SELECT u.player_id AS playerId, " +
                 "u.username AS name, " +
                 "ARRAY_AGG(ur.role) AS roles " +

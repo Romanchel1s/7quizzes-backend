@@ -22,14 +22,26 @@ public class BodyLoginController {
     private final LoginService loginService;
     private final JwtTokenService tokenService;
 
+    /**
+     * Constructs a new BodyLoginController with the provided LoginService and JwtTokenService.
+     *
+     * @param loginService The service for user login authentication.
+     * @param tokenService The service for JWT token generation.
+     */
     public BodyLoginController(final LoginService loginService, final JwtTokenService tokenService) {
         this.loginService = loginService;
         this.tokenService = tokenService;
     }
 
+    /**
+     * Handles user sign-in requests.
+     *
+     * @param signInRequest The sign-in request containing user credentials.
+     * @return ResponseEntity containing the generated JWT token.
+     */
     @PostMapping
     @ResponseBody
-    public Token create(@RequestBody SignInRequest signInRequest) {
+    public Token create(@RequestBody final SignInRequest signInRequest) {
         User user = loginService.login(signInRequest);
         String token = tokenService.createToken(user);
         return new Token(token);

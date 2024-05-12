@@ -8,7 +8,9 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.Set;
-
+/**
+ * Implementation of the {@link UserCredentials} interface.
+ */
 class UserCredentialsImpl implements UserCredentials {
 
     @JsonProperty("email")
@@ -16,9 +18,14 @@ class UserCredentialsImpl implements UserCredentials {
 
     @JsonProperty("roles")
     private final Set<String> roles;
-
+    /**
+     * Constructs a new instance of UserCredentialsImpl.
+     *
+     * @param email The email address of the user.
+     * @param roles The roles assigned to the user.
+     */
     @JsonCreator
-    public UserCredentialsImpl(String email, Collection<String> roles) {
+    UserCredentialsImpl(final String email, final Collection<String> roles) {
         this.email = email;
         this.roles = Collections.unmodifiableSet(new LinkedHashSet<>(roles));
     }

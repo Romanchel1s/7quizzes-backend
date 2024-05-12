@@ -4,8 +4,17 @@ package it.sevenbits.sixthpractice.core.service.registration;
 import it.sevenbits.sixthpractice.core.model.users.User;
 import it.sevenbits.sixthpractice.web.controller.model.SignUpRequest;
 
+/**
+ * Service interface for user registration.
+ */
 public interface IRegistrationService {
 
-    User register(SignUpRequest signUpRequest);
+    /**
+     * Registers a new user with the provided sign-up request.
+     *
+     * @param signUpRequest The sign-up request containing user information.
+     * @return The registered user.
+     */
+    User register(final SignUpRequest signUpRequest);
 }
 

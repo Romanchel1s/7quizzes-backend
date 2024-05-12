@@ -10,19 +10,39 @@ import it.sevenbits.sixthpractice.web.controller.security.JwtSettings;
 import it.sevenbits.sixthpractice.web.controller.security.JwtTokenService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
+/**
+ * Configuration class for security-related settings.
+ */
 @Configuration
 public class SecurityConfig {
 
+    /**
+     * Provides a bean for PasswordEncoder.
+     *
+     * @return The PasswordEncoder bean.
+     */
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
+    /**
+     * Provides a bean for JwtTokenService.
+     *
+     * @param settings The JwtSettings for token configuration.
+     * @return The JwtTokenService bean.
+     */
     @Bean
     public JwtTokenService jwtTokenService(final JwtSettings settings) {
         return new JsonWebTokenService(settings);
     }
+    /**
+     * Provides a bean for IRegistrationService.
+     *
+     * @param passwordEncoder    The PasswordEncoder for encoding passwords.
+     * @param usersRepository    The UserRepository for accessing user data.
+     * @return The IRegistrationService bean.
+     */
     @Bean
     public IRegistrationService registrationService(final PasswordEncoder passwordEncoder, final UserRepository usersRepository) {
         return new RegistrationService(usersRepository, passwordEncoder);

@@ -16,6 +16,7 @@ public class GetRoomResponse {
      * Constructs a GetRoomResponse with the specified room ID, room name, and list of players.
      * @param roomId the unique identifier for the room
      * @param roomName the name of the room
+     * @param ownerId the owner of the room
      * @param players the list of players in the room
      */
     public GetRoomResponse(@JsonProperty("roomId") final String roomId,

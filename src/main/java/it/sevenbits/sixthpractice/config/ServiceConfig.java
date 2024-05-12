@@ -25,6 +25,7 @@ public class ServiceConfig {
      * @param roomRepository The repository for managing game rooms.
      * @param questionRepository The repository for managing questions.
      * @param gameRepository The repository for managing games
+     * @param userRepository The repository for managing users
      * @return An instance of SimpleGameService as the GameService bean.
      */
     @Bean
@@ -36,12 +37,23 @@ public class ServiceConfig {
      * Creates a `RoomService` bean with the specified `RoomRepository` and `GameRepository`.
      * @param roomRepository the `RoomRepository` instance used to manage room-related operations
      * @param gameRepository the `GameRepository` instance used for game-related operations within rooms
+     * @param userRepository the `UserRepository` instance used to manage user-related operations
      * @return a `RoomService` bean for managing room-related operations
      */
     @Bean
-    public RoomService roomService(final RoomRepository roomRepository, final GameRepository gameRepository, final UserRepository userRepository) {
+    public RoomService roomService(final RoomRepository roomRepository, final GameRepository gameRepository,
+                                   final UserRepository userRepository) {
         return new SimpleRoomService(roomRepository, gameRepository, userRepository);
     }
+    /**
+     * Provides a bean for QuestionService.
+     *
+     * @param questionRepository The QuestionRepository for managing questions.
+     * @param playerRepository   The PlayerRepository for managing players.
+     * @param gameRepository     The GameRepository for managing games.
+     * @param userRepository     The UserRepository for managing users.
+     * @return The QuestionService bean.
+     */
     @Bean
     public QuestionService questionService(final QuestionRepository questionRepository,
                                            final PlayerRepository playerRepository, final GameRepository gameRepository,

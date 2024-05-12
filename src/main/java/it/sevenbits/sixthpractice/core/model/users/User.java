@@ -6,6 +6,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
 
+/**
+ * Represents a user entity.
+ */
 public class User {
     @JsonProperty("email")
     private final String email;
@@ -16,14 +19,27 @@ public class User {
     @JsonIgnore
     private final String password;
 
-    public User(String email, String password, List<String> roles) {
+    /**
+     * Constructs a new User with the specified email, password, and roles.
+     *
+     * @param email    The email address of the user.
+     * @param password The password of the user.
+     * @param roles    The roles assigned to the user.
+     */
+    public User(final String email, final String password, final List<String> roles) {
         this.email = email;
         this.password = password;
         this.roles = roles;
     }
 
+    /**
+     * Constructs a new User with the specified email and roles.
+     *
+     * @param username The email address of the user.
+     * @param roles    The roles assigned to the user.
+     */
     @JsonCreator
-    public User(String username, List<String> roles) {
+    public User(final String username, final List<String> roles) {
         this.email = username;
         this.password = null;
         this.roles = roles;

@@ -1,6 +1,5 @@
 package it.sevenbits.sixthpractice.web.controller.users;
 
-import it.sevenbits.sixthpractice.core.model.users.User;
 import it.sevenbits.sixthpractice.core.repository.users.UserRepository;
 import it.sevenbits.sixthpractice.web.controller.model.GetUserResponse;
 import it.sevenbits.sixthpractice.web.controller.security.AuthRoleRequired;
@@ -12,7 +11,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import java.util.List;
-import java.util.Optional;
 
 /**
  * Controller to list users.
@@ -22,11 +20,20 @@ import java.util.Optional;
 public class UsersController {
 
     private final UserRepository usersRepository;
-
-    public UsersController(UserRepository usersRepository) {
+    /**
+     * Constructs a new UsersController with the provided UserRepository.
+     *
+     * @param usersRepository The repository for managing user data.
+     */
+    public UsersController(final UserRepository usersRepository) {
         this.usersRepository = usersRepository;
     }
 
+    /**
+     * Retrieves all users.
+     *
+     * @return ResponseEntity containing a list of GetUserResponse objects.
+     */
     @GetMapping
     @ResponseBody
     @AuthRoleRequired("ADMIN")
@@ -34,10 +41,16 @@ public class UsersController {
         return ResponseEntity.ok(usersRepository.findAll());
     }
 
+    /**
+     * Retrieves user information by ID.
+     *
+     * @param id The ID of the user to retrieve.
+     * @return ResponseEntity containing the GetUserResponse object for the specified user ID.
+     */
     @GetMapping(value = "/{id}")
     @ResponseBody
     @AuthRoleRequired("ADMIN")
-    public ResponseEntity<GetUserResponse> getUserInfo(final @PathVariable("id") String id) {
+    public ResponseEntity<GetUserResponse> getUserInfo(@PathVariable("id") final String id) {
         GetUserResponse user = usersRepository.getUserInfoById(id);
         return ResponseEntity.ok(user);
     }

@@ -13,6 +13,9 @@ import it.sevenbits.sixthpractice.core.repository.users.UserRepository;
 import java.sql.SQLException;
 import java.util.List;
 
+/**
+ * Implementation of QuestionService providing basic question-related operations.
+ */
 public class SimpleQuestionService implements QuestionService {
     private final PlayerRepository playerRepository;
     private final QuestionRepository questionRepository;
@@ -24,6 +27,7 @@ public class SimpleQuestionService implements QuestionService {
      * @param questionRepository   The repository for managing questions.
      * @param gameRepository   The repository for managing games.
      * @param playerRepository   The repository for managing players.
+     * @param userRepository   The repository for managing users.
      */
     public SimpleQuestionService(final QuestionRepository questionRepository,
                            final GameRepository gameRepository, final PlayerRepository playerRepository,

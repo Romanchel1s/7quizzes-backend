@@ -16,6 +16,7 @@ public class CreateRoomResponse {
      * Constructs a CreateRoomResponse with the specified room ID, room name, and players list.
      * @param roomId the unique identifier for the created room
      * @param roomName the name of the created room
+     * @param ownerId the owner of the created room
      * @param players the list of players associated with the created room
      */
     public CreateRoomResponse(@JsonProperty("roomId") final String roomId,

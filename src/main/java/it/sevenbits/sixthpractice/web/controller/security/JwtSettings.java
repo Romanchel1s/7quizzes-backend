@@ -17,6 +17,13 @@ public class JwtSettings {
     private final String tokenSigningKey;
     private final int aTokenDuration;
 
+    /**
+     * Constructs a new JwtSettings instance with the specified configuration properties.
+     *
+     * @param tokenIssuer      The issuer of the JWT tokens.
+     * @param tokenSigningKey  The signing key used for JWT token validation.
+     * @param aTokenDuration   The duration for which the access token is valid.
+     */
     public JwtSettings(@Value("${jwt.issuer}") final String tokenIssuer,
                        @Value("${jwt.signingKey}") final String tokenSigningKey,
                        @Value("${jwt.aTokenDuration}") final int aTokenDuration) {

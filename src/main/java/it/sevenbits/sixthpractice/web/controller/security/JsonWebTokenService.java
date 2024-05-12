@@ -23,12 +23,17 @@ public class JsonWebTokenService implements JwtTokenService {
     private final JwtSettings settings;
     private static final String ROLES = "roles";
 
+    /**
+     * Constructs a new JsonWebTokenService with the specified JWT settings.
+     *
+     * @param settings The settings used for JWT token handling.
+     */
     public JsonWebTokenService(final JwtSettings settings) {
         this.settings = settings;
     }
 
     @Override
-    public String createToken(User user) {
+    public String createToken(final User user) {
         logger.debug("Generating token for {}", user.getEmail());
 
         Instant now = Instant.now();
@@ -48,7 +53,7 @@ public class JsonWebTokenService implements JwtTokenService {
 
     @Override
     @SuppressWarnings("unchecked")
-    public UserCredentials parseToken(String token) {
+    public UserCredentials parseToken(final String token) {
         logger.debug("Parsing token {}", token);
 
         Jws<Claims> claims = Jwts.parser().setSigningKey(settings.getTokenSigningKey()).parseClaimsJws(token);

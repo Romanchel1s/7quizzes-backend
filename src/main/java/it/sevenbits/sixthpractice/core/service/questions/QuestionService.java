@@ -26,6 +26,7 @@ public interface QuestionService {
      * @param roomId     The ID of the room where the game is being played.
      * @param questionId The ID of the question being answered.
      * @param answer     The player's answer to the question.
+     * @param email      The email of the player who is answering the question.
      * @return The response indicating whether the answer was correct and additional information.
      */
     AnswerQuestionResponse answerQuestion(String roomId, String questionId, AnswerQuestionRequest answer,

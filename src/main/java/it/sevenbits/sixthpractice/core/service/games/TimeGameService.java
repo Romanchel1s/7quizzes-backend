@@ -1,13 +1,9 @@
 package it.sevenbits.sixthpractice.core.service.games;
 
 import it.sevenbits.sixthpractice.core.model.games.GameStatus;
-import it.sevenbits.sixthpractice.core.model.games.StartGameRequest;
 import it.sevenbits.sixthpractice.core.model.questions.Question;
 
-import it.sevenbits.sixthpractice.core.model.rooms.GetRoomResponse;
-import it.sevenbits.sixthpractice.core.model.users.User;
 import it.sevenbits.sixthpractice.core.repository.games.GameRepository;
-import it.sevenbits.sixthpractice.core.repository.players.PlayerRepository;
 import it.sevenbits.sixthpractice.core.repository.questions.QuestionRepository;
 import it.sevenbits.sixthpractice.core.repository.rooms.RoomRepository;
 import it.sevenbits.sixthpractice.core.repository.users.UserRepository;
@@ -33,10 +29,13 @@ public class TimeGameService implements GameService {
      * Constructs a TimeGameService with the specified repositories.
      *
      * @param questionRepository   The repository for managing questions.
+     * @param userRepository   The repository for managing users.
      * @param gameRepository   The repository for managing games.
+     * @param roomRepository   The repository for managing rooms.
      */
-    public TimeGameService( final QuestionRepository questionRepository,
-                           final GameRepository gameRepository, final RoomRepository roomRepository, UserRepository userRepository) {
+    public TimeGameService(final QuestionRepository questionRepository,
+                           final GameRepository gameRepository,
+                           final RoomRepository roomRepository, final UserRepository userRepository) {
         this.questionRepository = questionRepository;
         ScheduledExecutorService executor = Executors.newScheduledThreadPool(1);
         this.taskScheduler = new ConcurrentTaskScheduler(executor);
@@ -45,7 +44,7 @@ public class TimeGameService implements GameService {
         this.roomRepository = roomRepository;
     }
     @Override
-    public Question startGame(final String roomId, String email) {
+    public Question startGame(final String roomId, final String email) {
         String ownerId = roomRepository.getRoom(roomId).getOwnerId();
         String playerId = userRepository.getUserInfoByEmail(email).getPlayerId();
 

@@ -3,7 +3,6 @@ package it.sevenbits.sixthpractice.web.controller.security;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
-import org.springframework.lang.NonNull;
 import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerInterceptor;
 
@@ -20,10 +19,16 @@ public class JwtAuthInterceptor implements HandlerInterceptor {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public static String USER_CREDENTIALS = "userCredentialsAttr";
+    private static String userCredentials = "userCredentialsAttr";
+    private static final int BEGIN_INDEX = 7;
 
     private final JwtTokenService jwtService;
 
+    /**
+     * Constructs a new JwtAuthInterceptor with the provided JwtTokenService.
+     *
+     * @param jwtService The JwtTokenService used for token parsing and validation.
+     */
     public JwtAuthInterceptor(
             final JwtTokenService jwtService
     ) {
@@ -31,8 +36,8 @@ public class JwtAuthInterceptor implements HandlerInterceptor {
     }
 
     @Override
-    public boolean preHandle(@NonNull HttpServletRequest request, @NonNull HttpServletResponse response,
-                             @NonNull Object handler) {
+    public boolean preHandle(final HttpServletRequest request, final HttpServletResponse response,
+                             final Object handler) {
         if (handler instanceof HandlerMethod) {
             HandlerMethod handlerMethod = (HandlerMethod) handler;
             Method method = handlerMethod.getMethod();
@@ -48,10 +53,10 @@ public class JwtAuthInterceptor implements HandlerInterceptor {
                 return null;
             }
 
-            String token = header.substring(7);
+            String token = header.substring(BEGIN_INDEX);
             UserCredentials credentials = jwtService.parseToken(token);
             logger.debug("Found credentials in Authorization header: {}", credentials.getEmail());
-            request.setAttribute(USER_CREDENTIALS, credentials);
+            request.setAttribute(userCredentials, credentials);
             return credentials;
         } catch (Exception e) {
             return null;

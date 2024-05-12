@@ -19,13 +19,24 @@ import org.springframework.web.bind.annotation.ResponseBody;
 public class RegistrationController {
     private final IRegistrationService registrationService;
 
+    /**
+     * Constructs a new RegistrationController with the provided IRegistrationService.
+     *
+     * @param registrationService The service for user registration.
+     */
     public RegistrationController(final IRegistrationService registrationService) {
         this.registrationService = registrationService;
     }
 
+    /**
+     * Handles user registration requests.
+     *
+     * @param signUpRequest The sign-up request containing user information.
+     * @return ResponseEntity indicating the success or failure of the registration process.
+     */
     @PostMapping
     @ResponseBody
-    public ResponseEntity<?> create(@RequestBody SignUpRequest signUpRequest) {
+    public ResponseEntity<?> create(@RequestBody final SignUpRequest signUpRequest) {
         User user = registrationService.register(signUpRequest);
         return new ResponseEntity<>(HttpStatus.OK);
     }

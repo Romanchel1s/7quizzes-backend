@@ -6,18 +6,34 @@ import it.sevenbits.sixthpractice.core.repository.users.UserRepository;
 import it.sevenbits.sixthpractice.web.controller.model.SignInRequest;
 import org.springframework.stereotype.Service;
 
+/**
+ * Service class for user login.
+ */
 @Service
 public class LoginService {
 
     private final UserRepository users;
     private final PasswordEncoder passwordEncoder;
 
-    public LoginService(UserRepository users, PasswordEncoder passwordEncoder) {
+    /**
+     * Constructs a new LoginService with the provided UserRepository and PasswordEncoder.
+     *
+     * @param users           The UserRepository for accessing user data.
+     * @param passwordEncoder The PasswordEncoder for encoding passwords.
+     */
+    public LoginService(final UserRepository users, final PasswordEncoder passwordEncoder) {
         this.users = users;
         this.passwordEncoder = passwordEncoder;
     }
 
-    public User login(SignInRequest signInRequest) {
+    /**
+     * Performs user login with the provided sign-in request.
+     *
+     * @param signInRequest The sign-in request containing user credentials.
+     * @return The authenticated user.
+     * @throws LoginFailedException if login fails due to invalid credentials.
+     */
+    public User login(final SignInRequest signInRequest) {
         User user = users.findByUserEmail(signInRequest.getEmail());
 
         if (user == null) {

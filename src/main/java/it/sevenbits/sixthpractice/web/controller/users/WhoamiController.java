@@ -17,16 +17,25 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @RequestMapping("/whoami")
 public class WhoamiController {
     private final UserRepository usersRepository;
-
-    public WhoamiController(UserRepository usersRepository) {
+    /**
+     * Constructs a new WhoamiController with the provided UserRepository.
+     *
+     * @param usersRepository The repository for managing user data.
+     */
+    public WhoamiController(final UserRepository usersRepository) {
         this.usersRepository = usersRepository;
     }
-
+    /**
+     * Retrieves information about the currently authenticated user.
+     *
+     * @param userCredentials The credentials of the authenticated user.
+     * @return ResponseEntity containing the GetUserResponse object for the authenticated user.
+     */
     @GetMapping
     @ResponseBody
     @AuthRoleRequired("USER")
     public ResponseEntity<GetUserResponse> get(
-            UserCredentials userCredentials
+            final UserCredentials userCredentials
     ) {
         GetUserResponse user = usersRepository.getUserInfoByEmail(userCredentials.getEmail());
         return ResponseEntity.ok(user);

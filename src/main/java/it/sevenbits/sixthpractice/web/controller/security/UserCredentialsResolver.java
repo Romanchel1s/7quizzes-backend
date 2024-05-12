@@ -3,7 +3,6 @@ package it.sevenbits.sixthpractice.web.controller.security;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.MethodParameter;
-import org.springframework.lang.NonNull;
 import org.springframework.web.bind.support.WebDataBinderFactory;
 import org.springframework.web.context.request.NativeWebRequest;
 import org.springframework.web.context.request.RequestAttributes;
@@ -18,15 +17,15 @@ public class UserCredentialsResolver implements HandlerMethodArgumentResolver {
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     @Override
-    public boolean supportsParameter(MethodParameter parameter) {
+    public boolean supportsParameter(final MethodParameter parameter) {
         return parameter.getParameterType().isAssignableFrom(UserCredentials.class);
     }
 
     @Override
     public UserCredentials resolveArgument(
-            final @NonNull MethodParameter parameter,
+            final MethodParameter parameter,
             final ModelAndViewContainer mavContainer,
-            final @NonNull NativeWebRequest webRequest,
+            final NativeWebRequest webRequest,
             final WebDataBinderFactory binderFactory
     ) {
         try {

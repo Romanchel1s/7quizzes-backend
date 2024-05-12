@@ -1,7 +1,6 @@
 package it.sevenbits.sixthpractice.web.controller;
 
 import it.sevenbits.sixthpractice.core.model.games.GameStatus;
-import it.sevenbits.sixthpractice.core.model.games.StartGameRequest;
 import it.sevenbits.sixthpractice.core.model.questions.Question;
 import it.sevenbits.sixthpractice.core.service.games.GameService;
 import it.sevenbits.sixthpractice.web.controller.security.AuthRoleRequired;
@@ -10,7 +9,12 @@ import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 
 /**
  * Controller class for managing game-related endpoints within a room.
@@ -54,6 +58,7 @@ public class GameController {
      * Starts a new game within the specified room.
      *
      * @param roomId The ID of the room where the game will be started.
+     * @param userCredentials The credentials of the user who started the game.
      * @return ResponseEntity containing the first question of the game.
      */
     @PostMapping("/game/start")

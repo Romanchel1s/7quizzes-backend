@@ -19,7 +19,7 @@ public class JwtAuthInterceptor implements HandlerInterceptor {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    private static String userCredentials = "userCredentialsAttr";
+    public static String userCredentials = "userCredentialsAttr";
     private static final int BEGIN_INDEX = 7;
 
     private final JwtTokenService jwtService;

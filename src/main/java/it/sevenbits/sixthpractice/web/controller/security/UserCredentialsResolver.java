@@ -31,7 +31,7 @@ public class UserCredentialsResolver implements HandlerMethodArgumentResolver {
         try {
             logger.debug("Getting UserCredentials from request attribute");
             return (UserCredentials) webRequest.getAttribute(
-                    JwtAuthInterceptor.USER_CREDENTIALS, RequestAttributes.SCOPE_REQUEST
+                    JwtAuthInterceptor.userCredentials, RequestAttributes.SCOPE_REQUEST
             );
         } catch (Exception e) {
             return null;

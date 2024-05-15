@@ -1,6 +1,8 @@
 server:
   port: 8080
 spring:
+  profiles:
+    active: console-and-file-logging
   datasource:
     seven-quizzes:
       jdbcUrl: jdbc:postgresql://localhost:5432/seven_quizzes
@@ -12,3 +14,11 @@ jwt:
   issuer: 'pavel.lazarenko@7bits.it'
   signingKey: 'talspoc120nxjsapqke1d77'
   aTokenDuration: 30
+
+logging:
+  file:
+    name: "application.log"
+    max-size: 5MB
+  level:
+    root: INFO
+

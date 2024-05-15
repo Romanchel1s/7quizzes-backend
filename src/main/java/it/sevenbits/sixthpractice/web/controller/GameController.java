@@ -5,8 +5,6 @@ import it.sevenbits.sixthpractice.core.model.questions.Question;
 import it.sevenbits.sixthpractice.core.service.games.GameService;
 import it.sevenbits.sixthpractice.web.controller.security.AuthRoleRequired;
 import it.sevenbits.sixthpractice.web.controller.security.UserCredentials;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -27,7 +25,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 public class GameController {
 
     private final GameService gameService;
-    private static final Logger logger = LoggerFactory.getLogger(GameController.class);
 
 
     /**
@@ -52,7 +49,6 @@ public class GameController {
     @AuthRoleRequired("USER")
     public ResponseEntity<GameStatus> getStatus(@PathVariable final String roomId) {
         try {
-            logger.info(" I'm here ");
             GameStatus q = gameService.getGameStatus(roomId);
             return ResponseEntity.ok().body(q);
         } catch (EmptyResultDataAccessException e) {

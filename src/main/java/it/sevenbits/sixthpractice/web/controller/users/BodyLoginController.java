@@ -2,7 +2,6 @@ package it.sevenbits.sixthpractice.web.controller.users;
 
 import it.sevenbits.sixthpractice.core.model.users.User;
 import it.sevenbits.sixthpractice.core.service.login.LoginService;
-import it.sevenbits.sixthpractice.web.controller.GameController;
 import it.sevenbits.sixthpractice.web.controller.model.SignInRequest;
 import it.sevenbits.sixthpractice.web.controller.model.Token;
 import it.sevenbits.sixthpractice.web.controller.security.JwtTokenService;
@@ -24,7 +23,7 @@ public class BodyLoginController {
 
     private final LoginService loginService;
     private final JwtTokenService tokenService;
-    private static final Logger logger = LoggerFactory.getLogger(BodyLoginController.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(BodyLoginController.class);
 
     /**
      * Constructs a new BodyLoginController with the provided LoginService and JwtTokenService.
@@ -46,7 +45,7 @@ public class BodyLoginController {
     @PostMapping
     @ResponseBody
     public Token create(@RequestBody final SignInRequest signInRequest) {
-        logger.info("User authorized");
+        LOGGER.info("User authorized");
         User user = loginService.login(signInRequest);
         String token = tokenService.createToken(user);
         return new Token(token);

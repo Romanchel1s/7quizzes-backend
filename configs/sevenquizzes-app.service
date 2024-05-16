@@ -1,0 +1,12 @@
+[Unit]
+Description=7quizzes online game
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/sevenquizzes/backend
+ExecStart=/usr/bin/java -jar server.jar
+User=sevenquizzes
+
+[Install]
+WantedBy=multi-user.target
+Restart=on-failure

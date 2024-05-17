@@ -3,6 +3,9 @@ package it.sevenbits.sixthpractice.web.controller.model;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+/**
+ * Refresh token model
+ */
 public class RefreshToken {
     private final String refreshToken;
 

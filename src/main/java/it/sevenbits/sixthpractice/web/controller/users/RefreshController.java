@@ -35,6 +35,7 @@ public class RefreshController {
      *
      * @param loginService The service for user login authentication.
      * @param tokenService The service for JWT token generation.
+     * @param userRepository The repository for user storage.
      */
     public RefreshController(final LoginService loginService, final JwtTokenService tokenService, final UserRepository userRepository) {
         this.loginService = loginService;
@@ -44,11 +45,12 @@ public class RefreshController {
 
     /**
      * Handles user sign-in requests.
+     * @param refreshToken  The refresh token to use for refreshing the access token.
      * @return ResponseEntity containing the generated JWT token.
      */
     @PostMapping
     @ResponseBody
-    public ResponseEntity<?> refreshAccessToken(@RequestBody RefreshToken refreshToken) {
+    public ResponseEntity<?> refreshAccessToken(@RequestBody final RefreshToken refreshToken) {
         try {
             Token tokens = tokenService.refreshAccessToken(refreshToken);
             return ResponseEntity.ok(tokens);

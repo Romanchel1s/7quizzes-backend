@@ -24,6 +24,7 @@ public class JwtSettings {
      * @param tokenIssuer      The issuer of the JWT tokens.
      * @param tokenSigningKey  The signing key used for JWT token validation.
      * @param aTokenDuration   The duration for which the access token is valid.
+     * @param rTokenDuration   The duration for which the refresh token is valid.
      */
     public JwtSettings(@Value("${jwt.issuer}") final String tokenIssuer,
                        @Value("${jwt.signingKey}") final String tokenSigningKey,

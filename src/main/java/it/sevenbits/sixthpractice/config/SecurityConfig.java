@@ -31,6 +31,8 @@ public class SecurityConfig {
      * Provides a bean for JwtTokenService.
      *
      * @param settings The JwtSettings for token configuration.
+     * @param userRepository The UserRepository for accessing user data
+     * @param tokenRepository The TokenRepository for accessing token data
      * @return The JwtTokenService bean.
      */
     @Bean

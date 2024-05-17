@@ -72,10 +72,22 @@ public class RepositoryConfig {
         return new DataBaseUserRepository(jdbcOperations);
     }
 
+    /**
+     * Defines the RulesRepository bean using the provided JdbcOperations.
+     *
+     * @param jdbcOperations the JdbcOperations bean qualified as "quizzJdbcOperations"
+     * @return the IRulesRepository implementation
+     */
     @Bean
     public IRulesRepository rulesRepository(@Qualifier("quizzJdbcOperations") final JdbcOperations jdbcOperations) {
         return new RulesRepository(jdbcOperations);
     }
+    /**
+     * Defines the TokenRepository bean using the provided JdbcOperations.
+     *
+     * @param jdbcOperations the JdbcOperations bean qualified as "quizzJdbcOperations"
+     * @return the TokenRepository implementation
+     */
     @Bean
     public TokenRepository tokenRepository(@Qualifier("quizzJdbcOperations") final JdbcOperations jdbcOperations) {
         return new DataBaseTokenRepository(jdbcOperations);

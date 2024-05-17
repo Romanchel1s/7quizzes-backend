@@ -24,10 +24,40 @@ public interface JwtTokenService {
      * @return signed token
      */
     String createToken(User user);
+    /**
+     * Creates a new refresh token for the specified user.
+     *
+     * @param user the user to be represented in the refresh token
+     * @return the signed refresh token
+     */
     String createRefreshToken(User user);
-    public boolean validateToken(String token);
-    public String getSubjectFromToken(String token);
-    public boolean isTokenExpired(String token);
-    public Token refreshAccessToken(RefreshToken refreshToken);
+    /**
+     * Validates the given JWT token to ensure it is properly signed and not expired.
+     *
+     * @param token the JWT token string to validate
+     * @return {@code true} if the token is valid, {@code false} otherwise
+     */
+    boolean validateToken(String token);
+    /**
+     * Extracts the subject (typically the user's identifier) from the given JWT token.
+     *
+     * @param token the JWT token string to extract the subject from
+     * @return the subject of the token
+     */
+    String getSubjectFromToken(String token);
+    /**
+     * Checks if the given JWT token is expired.
+     *
+     * @param token the JWT token string to check
+     * @return {@code true} if the token is expired, {@code false} otherwise
+     */
+    boolean isTokenExpired(String token);
+    /**
+     * Generates a new access token using the provided refresh token.
+     *
+     * @param refreshToken the refresh token to use for generating a new access token
+     * @return the new access token
+     */
+    Token refreshAccessToken(RefreshToken refreshToken);
 }
 

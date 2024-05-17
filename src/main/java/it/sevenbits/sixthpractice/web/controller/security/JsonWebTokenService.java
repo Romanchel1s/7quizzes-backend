@@ -34,7 +34,9 @@ public class JsonWebTokenService implements JwtTokenService {
     /**
      * Constructs a new JsonWebTokenService with the specified JWT settings.
      *
+     * @param userRepository The repository used for user management.
      * @param settings The settings used for JWT token handling.
+     * @param tokenRepository The repository used for token management.
      */
     public JsonWebTokenService(final JwtSettings settings, final UserRepository userRepository,
                                final TokenRepository tokenRepository) {
@@ -62,7 +64,7 @@ public class JsonWebTokenService implements JwtTokenService {
     }
 
     @Override
-    public String createRefreshToken(User user) {
+    public String createRefreshToken(final User user) {
 
         Instant now = Instant.now();
 
@@ -117,7 +119,7 @@ public class JsonWebTokenService implements JwtTokenService {
     }
 
     @Override
-    public boolean isTokenExpired(String token) {
+    public boolean isTokenExpired(final String token) {
         try {
             Jws<Claims> claims = Jwts.parser().setSigningKey(settings.getTokenSigningKey()).parseClaimsJws(token);
             Date expiration = claims.getBody().getExpiration();
@@ -128,7 +130,7 @@ public class JsonWebTokenService implements JwtTokenService {
     }
 
     @Override
-    public Token refreshAccessToken(RefreshToken refreshToken) {
+    public Token refreshAccessToken(final RefreshToken refreshToken) {
         if (!validateToken(refreshToken.getRefreshToken())) {
             throw new LoginFailedException("Invalid refresh token");
         }

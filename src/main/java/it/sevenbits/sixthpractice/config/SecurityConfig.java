@@ -2,6 +2,7 @@ package it.sevenbits.sixthpractice.config;
 
 import it.sevenbits.sixthpractice.core.repository.security.BCryptPasswordEncoder;
 import it.sevenbits.sixthpractice.core.repository.security.PasswordEncoder;
+import it.sevenbits.sixthpractice.core.repository.tokens.TokenRepository;
 import it.sevenbits.sixthpractice.core.repository.users.UserRepository;
 import it.sevenbits.sixthpractice.core.service.registration.IRegistrationService;
 import it.sevenbits.sixthpractice.core.service.registration.RegistrationService;
@@ -33,8 +34,9 @@ public class SecurityConfig {
      * @return The JwtTokenService bean.
      */
     @Bean
-    public JwtTokenService jwtTokenService(final JwtSettings settings) {
-        return new JsonWebTokenService(settings);
+    public JwtTokenService jwtTokenService(final JwtSettings settings, final UserRepository userRepository,
+                                           final TokenRepository tokenRepository) {
+        return new JsonWebTokenService(settings, userRepository, tokenRepository);
     }
     /**
      * Provides a bean for IRegistrationService.

@@ -48,8 +48,8 @@ public class BodyLoginController {
         LOGGER.info("User authorized");
         User user = loginService.login(signInRequest);
         String token = tokenService.createToken(user);
-        return new Token(token);
+        String refreshToken = tokenService.createRefreshToken(user);
+        return new Token(token, refreshToken);
     }
-
 }
 

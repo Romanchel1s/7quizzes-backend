@@ -11,9 +11,10 @@ spring:
       driver-class-name: org.postgresql.Driver
 
 jwt:
-  issuer: 'pavel.lazarenko@7bits.it'
+  issuer: 'purtov143@gmail.com'
   signingKey: 'talspoc120nxjsapqke1d77'
   aTokenDuration: 30
+  rTokenDuration: 7
 
 logging:
   file:

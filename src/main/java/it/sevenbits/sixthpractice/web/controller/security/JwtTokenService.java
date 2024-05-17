@@ -2,6 +2,8 @@ package it.sevenbits.sixthpractice.web.controller.security;
 
 
 import it.sevenbits.sixthpractice.core.model.users.User;
+import it.sevenbits.sixthpractice.web.controller.model.RefreshToken;
+import it.sevenbits.sixthpractice.web.controller.model.Token;
 
 /**
  * Service interface for JWT (JSON Web Token) handling, including parsing and creation.
@@ -22,6 +24,10 @@ public interface JwtTokenService {
      * @return signed token
      */
     String createToken(User user);
-
+    String createRefreshToken(User user);
+    public boolean validateToken(String token);
+    public String getSubjectFromToken(String token);
+    public boolean isTokenExpired(String token);
+    public Token refreshAccessToken(RefreshToken refreshToken);
 }
 

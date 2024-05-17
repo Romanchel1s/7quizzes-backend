@@ -57,6 +57,7 @@ public class SimpleQuestionService implements QuestionService {
         }
 
         if (currentStatus.getQuestionNumber() == currentStatus.getQuestionsCount()) {
+            playerRepository.updatePlayerScore(playerId, 0);
             gameRepository.changeGameStatus(roomId, "FINISHED");
         }
 

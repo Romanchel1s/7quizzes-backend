@@ -41,12 +41,12 @@ public class DataBaseGameRepository implements GameRepository {
         this.jdbcOperations = jdbcOperations;
     }
     @Override
-    public void createGame(final String roomId, final String questionId) {
+    public void createGame(final String roomId) {
         String status = GameStatuses.READY_TO_START.toString();
         int rows = jdbcOperations.update(
                 "INSERT INTO game (status, room_id, question_id, question_number, question_count) " +
                         "VALUES (?, ?, ?, ?, ?)",
-                status, roomId, questionId, QUESTION_NUMBER, NUMBER_OF_QUESTIONS
+                status, roomId, 0, QUESTION_NUMBER, NUMBER_OF_QUESTIONS
         );
     }
 
@@ -91,7 +91,7 @@ public class DataBaseGameRepository implements GameRepository {
         } catch (EmptyResultDataAccessException e) {
             throw new IllegalArgumentException("Game with roomId " + roomId + " not found.");
         } catch (Exception e) {
-            throw new RuntimeException("Ошибка при получении статуса игры", e);
+            throw new RuntimeException("Error getting game status", e);
         }
     }
 

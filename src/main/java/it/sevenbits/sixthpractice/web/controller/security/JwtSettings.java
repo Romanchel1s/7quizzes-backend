@@ -16,6 +16,7 @@ public class JwtSettings {
     private final String tokenIssuer;
     private final String tokenSigningKey;
     private final int aTokenDuration;
+    private final int rTokenDuration;
 
     /**
      * Constructs a new JwtSettings instance with the specified configuration properties.
@@ -26,10 +27,12 @@ public class JwtSettings {
      */
     public JwtSettings(@Value("${jwt.issuer}") final String tokenIssuer,
                        @Value("${jwt.signingKey}") final String tokenSigningKey,
-                       @Value("${jwt.aTokenDuration}") final int aTokenDuration) {
+                       @Value("${jwt.aTokenDuration}") final int aTokenDuration,
+                       @Value("${jwt.rTokenDuration}") final int rTokenDuration) {
         this.tokenIssuer = tokenIssuer;
         this.tokenSigningKey = tokenSigningKey;
         this.aTokenDuration = aTokenDuration;
+        this.rTokenDuration = rTokenDuration;
     }
 
     public String getTokenIssuer() {
@@ -42,6 +45,9 @@ public class JwtSettings {
 
     public Duration getTokenExpiredIn() {
         return Duration.ofMinutes(aTokenDuration);
+    }
+    public Duration getRefreshTokenExpiredIn() {
+        return Duration.ofDays(rTokenDuration);
     }
 
 }

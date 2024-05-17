@@ -8,6 +8,10 @@ import it.sevenbits.sixthpractice.core.repository.rooms.DataBaseRoomRepository;
 import it.sevenbits.sixthpractice.core.repository.rooms.RoomRepository;
 import it.sevenbits.sixthpractice.core.repository.questions.DataBaseQuestionRepository;
 import it.sevenbits.sixthpractice.core.repository.questions.QuestionRepository;
+import it.sevenbits.sixthpractice.core.repository.rules.IRulesRepository;
+import it.sevenbits.sixthpractice.core.repository.rules.RulesRepository;
+import it.sevenbits.sixthpractice.core.repository.tokens.DataBaseTokenRepository;
+import it.sevenbits.sixthpractice.core.repository.tokens.TokenRepository;
 import it.sevenbits.sixthpractice.core.repository.users.DataBaseUserRepository;
 import it.sevenbits.sixthpractice.core.repository.users.UserRepository;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -66,6 +70,15 @@ public class RepositoryConfig {
     @Bean
     public UserRepository userRepository(@Qualifier("quizzJdbcOperations") final JdbcOperations jdbcOperations) {
         return new DataBaseUserRepository(jdbcOperations);
+    }
+
+    @Bean
+    public IRulesRepository rulesRepository(@Qualifier("quizzJdbcOperations") final JdbcOperations jdbcOperations) {
+        return new RulesRepository(jdbcOperations);
+    }
+    @Bean
+    public TokenRepository tokenRepository(@Qualifier("quizzJdbcOperations") final JdbcOperations jdbcOperations) {
+        return new DataBaseTokenRepository(jdbcOperations);
     }
 
 }

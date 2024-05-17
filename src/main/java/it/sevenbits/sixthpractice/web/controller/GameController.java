@@ -66,16 +66,9 @@ public class GameController {
     @ResponseBody
     @AuthRoleRequired("USER")
     public ResponseEntity<Question> startGame(@PathVariable final String roomId, final UserCredentials userCredentials) {
-        try {
             String email = userCredentials.getEmail();
             Question q = gameService.startGame(roomId, email);
             return ResponseEntity.ok().body(q);
-        } catch (HttpMessageNotReadableException e) {
-            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
-        } catch (EmptyResultDataAccessException e) {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }  catch (RuntimeException e) {
-            return new ResponseEntity<>(HttpStatus.CONFLICT);
-        }
+
     }
 }

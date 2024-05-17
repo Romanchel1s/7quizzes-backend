@@ -18,9 +18,8 @@ public interface GameRepository {
      * a record in the appropriate table or collection and establish the initial question.
      *
      * @param roomId the ID of the room where the game is being created
-     * @param questionId the ID of the initial question for the game
      */
-    void createGame(String roomId, String questionId);
+    void createGame(String roomId);
     /**
      * Retrieves the current game status for a given room.
      *

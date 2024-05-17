@@ -50,7 +50,7 @@ public class SimpleRoomService implements RoomService {
         String ownerId = user.getPlayerId();
         String roomId = UUID.randomUUID().toString();
         Room room = roomRepository.createRoom(roomId, createRoomRequest.getRoomName(), ownerId);
-        gameRepository.createGame(roomId, "0");
+        gameRepository.createGame(roomId);
         List<Player> players = List.of(new Player(ownerId));
         return new CreateRoomResponse(room.getRoomId(), ownerId, room.getRoomName(), players);
     }

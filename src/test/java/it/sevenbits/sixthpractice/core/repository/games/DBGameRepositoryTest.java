@@ -28,7 +28,7 @@ public class DBGameRepositoryTest {
 
         GameStatus actualGameSatus = dataBaseGameRepository.getGameStatus(roomId);
 
-        String sql = "SELECT g.status, g.question_id, g.question_number, g.question_count, " +
+        String sql = "SELECT g.status, g.question_id, g.question_number, g.question_count, g.start_date_time, " +
                 "array_agg(p.player_id) as player_id, array_agg(p.score) AS player_score " +
                 "FROM game g JOIN player p on g.room_id = p.room_id " +
                 "WHERE g.room_id = ? " +

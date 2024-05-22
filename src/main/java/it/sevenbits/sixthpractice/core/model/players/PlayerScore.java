@@ -13,7 +13,7 @@ public class PlayerScore {
      * @param playerId the unique identifier for the player
      * @param score the score or points associated with the player
      */
-    public PlayerScore(@JsonProperty("playerID") final String playerId, @JsonProperty("name") final String name,
+    public PlayerScore(@JsonProperty("playerId") final String playerId, @JsonProperty("name") final String name,
                        @JsonProperty("score") final int score) {
         this.playerId = playerId;
         this.score = score;

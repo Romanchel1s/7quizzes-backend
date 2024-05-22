@@ -85,4 +85,16 @@ public class DataBaseRoomRepository implements RoomRepository {
             throw new IllegalArgumentException("Player with playerId " + playerId + " not found.");
         }
     }
+
+    @Override
+    public void joinRoom(String roomId, String playerId) {
+        int rows = jdbcOperations.update(
+                "UPDATE player SET room_id = ? WHERE player_id = ?",
+                roomId, playerId
+        );
+
+        if (rows == 0) {
+            throw new IllegalArgumentException("Player with playerId " + playerId + " not found.");
+        }
+    }
 }

@@ -70,4 +70,6 @@ public interface GameRepository {
      * @return the response
      */
     IncorrectAnswerQuestionResponse incorrectAnswerQuestion(String roomId);
+    void setCurrentTime(String roomId);
+    void finishGame(String roomId);
 }

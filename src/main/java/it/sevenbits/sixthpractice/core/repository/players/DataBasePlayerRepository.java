@@ -33,4 +33,21 @@ public class DataBasePlayerRepository implements PlayerRepository {
             return resultSet.getInt("score");
         }, playerId);
     }
+
+    @Override
+    public int getPlayerQuestionNumber(String playerId) {
+        String sql = "SELECT question_number FROM player WHERE player_id = ?";
+        return jdbcOperations.queryForObject(sql, (resultSet, i) -> {
+            return resultSet.getInt("question_number");
+        }, playerId);
+    }
+
+    @Override
+    public void updatePlayerQuestionNumber(String playerId, int questionNumber) {
+        String sql = "UPDATE player SET question_number = ? WHERE player_id = ?";
+        int row = jdbcOperations.update(sql, questionNumber, playerId);
+        if (row == 0) {
+            throw new IllegalArgumentException("Player with playerId " + playerId + " not found.");
+        }
+    }
 }

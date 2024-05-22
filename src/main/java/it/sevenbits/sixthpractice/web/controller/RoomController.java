@@ -105,4 +105,15 @@ public class RoomController {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
     }
+    @PostMapping("/rooms/{id}/join")
+    @ResponseBody
+    @AuthRoleRequired("USER")
+    public ResponseEntity<?> joinRoom(final UserCredentials userCredentials, @PathVariable final String id) {
+        try {
+            roomService.joinRoom(userCredentials, id);
+            return new ResponseEntity<>(HttpStatus.OK);
+        } catch (EmptyResultDataAccessException e) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+    }
 }

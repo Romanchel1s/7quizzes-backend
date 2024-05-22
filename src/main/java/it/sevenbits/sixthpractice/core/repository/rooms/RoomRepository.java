@@ -35,4 +35,5 @@ public interface RoomRepository {
      * @param playerId the ID of the player
      */
     void leaveRoom(String playerId);
+    void joinRoom(String roomId, String playerId);
 }

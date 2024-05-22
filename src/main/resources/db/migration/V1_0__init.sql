@@ -26,6 +26,7 @@ CREATE TABLE game (
     question_id VARCHAR,
     question_number INTEGER,
     question_count INTEGER,
+    start_date_time VARCHAR,
     PRIMARY KEY (room_id),
     CONSTRAINT game_room_id_fkey
         FOREIGN KEY (room_id)
@@ -36,6 +37,8 @@ CREATE TABLE player (
     player_id CHAR(36) NOT NULL,
     room_id CHAR(36),
     score INTEGER,
+    question_id VARCHAR,
+    question_number INTEGER,
     PRIMARY KEY (player_id),
     CONSTRAINT player_room_id_fkey
         FOREIGN KEY (room_id)

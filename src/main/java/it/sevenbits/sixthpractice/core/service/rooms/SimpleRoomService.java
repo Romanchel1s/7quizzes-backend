@@ -65,4 +65,10 @@ public class SimpleRoomService implements RoomService {
         GetUserResponse user = userRepository.getUserInfoByEmail(userCredentials.getEmail());
         roomRepository.leaveRoom(user.getPlayerId());
     }
+
+    @Override
+    public void joinRoom(UserCredentials userCredentials, String roomId) {
+        GetUserResponse user = userRepository.getUserInfoByEmail(userCredentials.getEmail());
+        roomRepository.joinRoom(roomId, user.getPlayerId());
+    }
 }

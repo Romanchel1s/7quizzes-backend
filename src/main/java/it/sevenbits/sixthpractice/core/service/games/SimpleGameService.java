@@ -31,7 +31,7 @@ public class SimpleGameService implements GameService {
     public Question startGame(final String roomId, final String email) {
         questionRepository.selectQuestions(roomId);
         playerScores.put(roomId, 0);
-        Question firstQuestion = new Question(questionRepository.getNextQuestionId(roomId));
+        Question firstQuestion = new Question(questionRepository.getNextQuestionId(roomId, 0));
         return firstQuestion;
     }
 

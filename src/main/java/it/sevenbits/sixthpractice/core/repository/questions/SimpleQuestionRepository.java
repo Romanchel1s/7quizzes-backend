@@ -71,7 +71,7 @@ public class SimpleQuestionRepository implements QuestionRepository {
 
     }
     @Override
-    public String getNextQuestionId(final String roomId) {
+    public String getNextQuestionId(final String roomId, final int questionNumber) {
         return answerQueue.pop();
     }
     @Override

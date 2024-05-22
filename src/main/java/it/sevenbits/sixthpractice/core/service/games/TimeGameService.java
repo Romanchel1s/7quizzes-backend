@@ -49,7 +49,7 @@ public class TimeGameService implements GameService {
         String playerId = userRepository.getUserInfoByEmail(email).getPlayerId();
 
         if (!ownerId.equals(playerId)) {
-            throw new RuntimeException("You are not a part of this room");
+            throw new RuntimeException("You are not owner of this room");
         }
         questionRepository.selectQuestions(roomId);
         GameStatus gameStatus = gameRepository.getGameStatus(roomId);
@@ -57,12 +57,13 @@ public class TimeGameService implements GameService {
             throw new RuntimeException("Game has already started");
         }
         gameRepository.changeGameStatus(roomId, "IN_PROGRESS");
+        gameRepository.setCurrentTime(roomId);
 
         taskScheduler.schedule(
-                () -> gameRepository.changeGameStatus(roomId, "FINISHED"),
+                () -> gameRepository.finishGame(roomId),
                 new Date(System.currentTimeMillis() + MILLISECONDS * NUMBER_OF_QUESTIONS) // Через 30*4 секунд
         );
-        Question firstQuestion = new Question(questionRepository.getNextQuestionId(roomId));
+        Question firstQuestion = new Question(questionRepository.getNextQuestionId(roomId, 0));
         gameRepository.changeGameQuestion(roomId, firstQuestion.getQuestionId());
         gameRepository.updateQuestionNumber(roomId);
         return firstQuestion;

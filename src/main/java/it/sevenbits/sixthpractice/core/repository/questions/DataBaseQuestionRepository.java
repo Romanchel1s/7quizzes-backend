@@ -21,7 +21,7 @@ public class DataBaseQuestionRepository implements QuestionRepository {
     private static final int NUMBER_OF_QUESTIONS = 4;
     private final JdbcOperations jdbcOperations;
     // roomId, questionId
-    private final Dictionary<String, Queue<String>> gameQuestions;
+    private final Dictionary<String, List<String>> gameQuestions;
     /**
      * Constructs a DataBaseQuestionRepository with the specified JdbcOperations instance.
      * @param jdbcOperations the JdbcOperations instance for database interactions
@@ -92,11 +92,11 @@ public class DataBaseQuestionRepository implements QuestionRepository {
 
 
     @Override
-    public String getNextQuestionId(final String roomId) {
+    public String getNextQuestionId(final String roomId, final int questionNumber) {
         try {
-            Queue<String> questionIdQueue = gameQuestions.get(roomId);
-            return questionIdQueue.poll();
-        } catch (NoSuchElementException e) {
+            List<String> questionsList= gameQuestions.get(roomId);
+            return questionsList.get(questionNumber);
+        } catch (IndexOutOfBoundsException e) {
             return "0";
         }
     }
@@ -119,8 +119,7 @@ public class DataBaseQuestionRepository implements QuestionRepository {
         String sql = "SELECT question_id FROM question ORDER BY RANDOM() LIMIT ?";
 
         List<String> questions = jdbcOperations.queryForList(sql, new Object[]{NUMBER_OF_QUESTIONS}, String.class);
-        questionIdQueue.addAll(questions);
-        gameQuestions.put(roomId, questionIdQueue);
+        gameQuestions.put(roomId, questions);
         return "";
     }
 }

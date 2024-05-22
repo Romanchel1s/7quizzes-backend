@@ -39,6 +39,10 @@ public class SimpleQuestionService implements QuestionService {
     }
     @Override
     public QuestionWithOptions getQuestion(final String roomId, final String questionId) {
+        GameStatus currentStatus = gameRepository.getGameStatus(roomId);
+        if (currentStatus.getStatus().equals("FINISHED")) {
+            throw new RuntimeException("Game is finished");
+        }
         return questionRepository.getQuestionById(questionId);
     }
 
@@ -46,7 +50,8 @@ public class SimpleQuestionService implements QuestionService {
     public AnswerQuestionResponse answerQuestion(final String roomId, final String questionId,
                                                  final AnswerQuestionRequest answer, final String email) {
         String playerId = userRepository.getUserInfoByEmail(email).getPlayerId();
-        String nextQuestionId = questionRepository.getNextQuestionId(roomId);
+        int questionNumber = playerRepository.getPlayerQuestionNumber(playerId);
+        String nextQuestionId = questionRepository.getNextQuestionId(roomId, questionNumber + 1);
         String correctAnswerId = questionRepository.getCorrectAnswerId(questionId);
         GameStatus currentStatus = gameRepository.getGameStatus(roomId);
         int score = playerRepository.getPlayerScore(playerId);
@@ -63,6 +68,7 @@ public class SimpleQuestionService implements QuestionService {
 
         gameRepository.updateQuestionNumber(roomId);
         gameRepository.changeGameQuestion(roomId, nextQuestionId);
+        playerRepository.updatePlayerQuestionNumber(playerId, questionNumber + 1);
         return new AnswerQuestionResponse(correctAnswerId, nextQuestionId, score, questionScore);
     }
 

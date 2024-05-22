@@ -36,6 +36,11 @@ public class SimpleRoomRepository implements RoomRepository {
 
     }
 
+    @Override
+    public void joinRoom(String roomId, String playerId) {
+
+    }
+
     private String getNextID() {
         return UUID.randomUUID().toString();
     }

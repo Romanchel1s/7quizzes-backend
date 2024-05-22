@@ -57,4 +57,5 @@ public interface RoomService {
      * @param userCredentials the credentials of the user
      */
     void leaveRoom(UserCredentials userCredentials);
+    void joinRoom(UserCredentials userCredentials, String roomId);
 }

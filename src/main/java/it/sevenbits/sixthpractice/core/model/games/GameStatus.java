@@ -13,6 +13,8 @@ public class GameStatus {
     private int questionNumber;
     private int questionsCount;
     private List<PlayerScore> playersScore;
+    private String startDateTime;
+    private int timeLimit;
     /**
      * Constructs a GameStatus with the specified parameters.
      * @param status the current status of the game (e.g., "IN_PROGRESS", "FINISHED")
@@ -25,12 +27,16 @@ public class GameStatus {
                       @JsonProperty("questionId") final String questionId,
                       @JsonProperty("questionNumber") final int questionNumber,
                       @JsonProperty("questionsCount") final int questionsCount,
-                      @JsonProperty("playersScore") final List<PlayerScore> playersScore) {
+                      @JsonProperty("playersScore") final List<PlayerScore> playersScore,
+                      @JsonProperty("startDateTime") final String startDateTime,
+                      @JsonProperty("timeLimit") final int timeLimit) {
         this.status = status;
         this.questionId = questionId;
         this.questionNumber = questionNumber;
         this.questionsCount = questionsCount;
         this.playersScore = playersScore;
+        this.startDateTime = startDateTime;
+        this.timeLimit = timeLimit;
     }
     public String getStatus() {
         return status;
@@ -46,5 +52,11 @@ public class GameStatus {
     }
     public List<PlayerScore> getPlayersScore() {
         return playersScore;
+    }
+    public String getStartDateTime() {
+        return startDateTime;
+    }
+    public int getTimeLimit() {
+        return timeLimit;
     }
 }

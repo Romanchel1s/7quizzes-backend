@@ -6,20 +6,26 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  */
 public class PlayerScore {
     private String playerId;
+    private String name;
     private int score;
     /**
      * Constructs a PlayerScore with the specified player ID and score.
      * @param playerId the unique identifier for the player
      * @param score the score or points associated with the player
      */
-    public PlayerScore(@JsonProperty("playerId") final String playerId, @JsonProperty("score") final int score) {
+    public PlayerScore(@JsonProperty("playerID") final String playerId, @JsonProperty("name") final String name,
+                       @JsonProperty("score") final int score) {
         this.playerId = playerId;
         this.score = score;
+        this.name = name;
     }
     public String getPlayerId() {
         return playerId;
     }
     public int getScore() {
         return score;
+    }
+    public String getName() {
+        return name;
     }
 }

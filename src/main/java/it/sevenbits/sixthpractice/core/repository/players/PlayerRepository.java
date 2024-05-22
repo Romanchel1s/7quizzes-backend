@@ -28,4 +28,6 @@ public interface PlayerRepository {
      * @return the current score of the specified player
      */
     int getPlayerScore(String playerId);
+    int getPlayerQuestionNumber(String playerId);
+    void updatePlayerQuestionNumber(String playerId, int questionNumber);
 }

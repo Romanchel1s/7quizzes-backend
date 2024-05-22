@@ -32,7 +32,7 @@ public interface QuestionRepository {
      * @param roomId The ID of the room.
      * @return A unique identifier string for the next question.
      */
-    String getNextQuestionId(String roomId);
+    String getNextQuestionId(String roomId, final int questionNumber);
     /**
      * Retrieves the ID of the correct answer for a given question.
      *

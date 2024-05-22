@@ -87,7 +87,7 @@ public class DataBaseUserRepository implements UserRepository {
         String playerId = UUID.randomUUID().toString();
 
         int playerRows = jdbcOperations.update(
-                "INSERT INTO player (player_id, room_id, score) VALUES (?, null, 0)",
+                "INSERT INTO player (player_id, room_id, score, question_id, question_number) VALUES (?, null, 0, null, 0);",
                 playerId
         );
 

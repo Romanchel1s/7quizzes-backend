@@ -12,6 +12,7 @@ public class PlayerScore {
      * Constructs a PlayerScore with the specified player ID and score.
      * @param playerId the unique identifier for the player
      * @param score the score or points associated with the player
+     * @param name the name of the player
      */
     public PlayerScore(@JsonProperty("playerId") final String playerId, @JsonProperty("name") final String name,
                        @JsonProperty("score") final int score) {

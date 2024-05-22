@@ -10,7 +10,6 @@ import java.util.Hashtable;
 import java.util.List;
 import java.util.Queue;
 import java.util.ArrayList;
-import java.util.NoSuchElementException;
 import java.util.LinkedList;
 /**
  * DataBaseQuestionRepository is an implementation of the QuestionRepository interface
@@ -94,7 +93,7 @@ public class DataBaseQuestionRepository implements QuestionRepository {
     @Override
     public String getNextQuestionId(final String roomId, final int questionNumber) {
         try {
-            List<String> questionsList= gameQuestions.get(roomId);
+            List<String> questionsList = gameQuestions.get(roomId);
             return questionsList.get(questionNumber);
         } catch (IndexOutOfBoundsException e) {
             return "0";

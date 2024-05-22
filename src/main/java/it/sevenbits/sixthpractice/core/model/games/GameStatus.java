@@ -22,6 +22,8 @@ public class GameStatus {
      * @param questionNumber the number of the current question in the game
      * @param questionsCount the total number of questions in the game
      * @param playersScore the list of player scores in the game
+     * @param startDateTime the start date and time of the game
+     * @param timeLimit the time limit for the game
      */
     public GameStatus(@JsonProperty("status") final String status,
                       @JsonProperty("questionId") final String questionId,

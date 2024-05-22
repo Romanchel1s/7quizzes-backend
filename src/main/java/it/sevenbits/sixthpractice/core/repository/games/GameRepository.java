@@ -70,6 +70,16 @@ public interface GameRepository {
      * @return the response
      */
     IncorrectAnswerQuestionResponse incorrectAnswerQuestion(String roomId);
+    /**
+     * Sets the current time for the game in the specified room.
+     *
+     * @param roomId the ID of the room where the current time is to be set
+     */
     void setCurrentTime(String roomId);
+    /**
+     * Finishes the game in the specified room.
+     *
+     * @param roomId the ID of the room where the game is to be finished
+     */
     void finishGame(String roomId);
 }

@@ -28,6 +28,18 @@ public interface PlayerRepository {
      * @return the current score of the specified player
      */
     int getPlayerScore(String playerId);
+    /**
+     * Retrieves the question number for the player with the specified player ID.
+     *
+     * @param playerId the ID of the player for whom to retrieve the question number
+     * @return the question number of the player
+     */
     int getPlayerQuestionNumber(String playerId);
+    /**
+     * Updates the question number for the player with the specified player ID.
+     *
+     * @param playerId the ID of the player for whom to update the question number
+     * @param questionNumber the new question number to set for the player
+     */
     void updatePlayerQuestionNumber(String playerId, int questionNumber);
 }

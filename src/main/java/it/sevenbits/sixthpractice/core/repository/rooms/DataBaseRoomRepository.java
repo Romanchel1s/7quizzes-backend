@@ -87,7 +87,7 @@ public class DataBaseRoomRepository implements RoomRepository {
     }
 
     @Override
-    public void joinRoom(String roomId, String playerId) {
+    public void joinRoom(final String roomId, final String playerId) {
         int rows = jdbcOperations.update(
                 "UPDATE player SET room_id = ? WHERE player_id = ?",
                 roomId, playerId

@@ -21,7 +21,7 @@ public class DataBaseGameRepository implements GameRepository {
     private final JdbcOperations jdbcOperations;
     private static final int NUMBER_OF_QUESTIONS = 4;
     private static final int QUESTION_NUMBER = 0;
-    private static final int TIME_LIMIT = 30*NUMBER_OF_QUESTIONS;
+    private static final int TIME_LIMIT = 30 * NUMBER_OF_QUESTIONS;
 
     /**
      * Enum that contains all possible statuses of a game.
@@ -89,7 +89,7 @@ public class DataBaseGameRepository implements GameRepository {
                 for (int j = 0; j < playerIds.length; j++) {
                     String userSql = "SELECT username FROM users WHERE player_id = ?";
                     String username = jdbcOperations.queryForObject(userSql, String.class, playerIds[j]);
-                    PlayerScore ps = new PlayerScore(playerIds[j],username, playerScores[j]);
+                    PlayerScore ps = new PlayerScore(playerIds[j], username, playerScores[j]);
                     playersList.add(ps);
                 }
 
@@ -145,7 +145,7 @@ public class DataBaseGameRepository implements GameRepository {
     }
 
     @Override
-    public void setCurrentTime(String roomId) {
+    public void setCurrentTime(final String roomId) {
         SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss+hh:mm");
         String sql = "UPDATE game SET start_date_time = ? WHERE room_id = ?";
         Instant now = Instant.now();
@@ -154,7 +154,7 @@ public class DataBaseGameRepository implements GameRepository {
     }
 
     @Override
-    public void finishGame(String roomId) {
+    public void finishGame(final String roomId) {
         String sql = "UPDATE game SET status = 'FINISHED', question_number = 0 WHERE room_id = ?";
         int row = jdbcOperations.update(sql, roomId);
 

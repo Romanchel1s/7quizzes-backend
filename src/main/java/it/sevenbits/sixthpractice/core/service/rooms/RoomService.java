@@ -57,5 +57,11 @@ public interface RoomService {
      * @param userCredentials the credentials of the user
      */
     void leaveRoom(UserCredentials userCredentials);
+    /**
+     * Allows a user to join a specified room using their credentials.
+     *
+     * @param userCredentials the credentials of the user attempting to join the room
+     * @param roomId the ID of the room the user is attempting to join
+     */
     void joinRoom(UserCredentials userCredentials, String roomId);
 }

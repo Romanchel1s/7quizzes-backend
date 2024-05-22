@@ -105,6 +105,13 @@ public class RoomController {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
     }
+
+    /**
+     * Join Room
+     * @param userCredentials a UserCredentials object containing the user's email
+     * @param id the ID of the room
+     * @return response
+     */
     @PostMapping("/rooms/{id}/join")
     @ResponseBody
     @AuthRoleRequired("USER")

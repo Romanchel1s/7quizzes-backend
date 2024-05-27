@@ -20,7 +20,7 @@ import java.util.List;
 public class DataBaseGameRepository implements GameRepository {
     private final JdbcOperations jdbcOperations;
     private static final int NUMBER_OF_QUESTIONS = 4;
-    private static final int QUESTION_NUMBER = 0;
+    private static final int QUESTION_NUMBER = 1;
     private static final int TIME_LIMIT = 30 * NUMBER_OF_QUESTIONS;
 
     /**
@@ -161,8 +161,14 @@ public class DataBaseGameRepository implements GameRepository {
         if (row == 0) {
             throw new IllegalArgumentException("Game with roomId " + roomId + " not found.");
         }
+    }
+
+    @Override
+    public void startGame(final String roomId) {
         String updatePlayerSql = "UPDATE player SET question_id = NULL, question_number = 0, score = 0 WHERE room_id = ?";
         jdbcOperations.update(updatePlayerSql, roomId);
+        changeGameStatus(roomId, "IN_PROGRESS");
+        setCurrentTime(roomId);
     }
 
     @Override

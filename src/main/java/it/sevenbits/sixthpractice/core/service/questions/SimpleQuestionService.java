@@ -53,22 +53,19 @@ public class SimpleQuestionService implements QuestionService {
         int questionNumber = playerRepository.getPlayerQuestionNumber(playerId);
         String nextQuestionId = questionRepository.getNextQuestionId(roomId, questionNumber + 1);
         String correctAnswerId = questionRepository.getCorrectAnswerId(questionId);
-        GameStatus currentStatus = gameRepository.getGameStatus(roomId);
         int score = playerRepository.getPlayerScore(playerId);
         int questionScore = questionRepository.getQuestionScore(questionId);
         if (correctAnswerId.equals(answer.getAnswerId())) {
             score += questionScore;
             playerRepository.updatePlayerScore(playerId, score);
         }
-
-        if (currentStatus.getQuestionNumber() == currentStatus.getQuestionsCount()) {
-            playerRepository.updatePlayerScore(playerId, 0);
-            gameRepository.changeGameStatus(roomId, "FINISHED");
-        }
-
+        playerRepository.updatePlayerQuestionNumber(playerId, questionNumber + 1);
         gameRepository.updateQuestionNumber(roomId);
         gameRepository.changeGameQuestion(roomId, nextQuestionId);
-        playerRepository.updatePlayerQuestionNumber(playerId, questionNumber + 1);
+        GameStatus currentStatus = gameRepository.getGameStatus(roomId);
+        if (currentStatus.getQuestionNumber() == currentStatus.getQuestionsCount()) {
+            gameRepository.finishGame(roomId);
+        }
         return new AnswerQuestionResponse(correctAnswerId, nextQuestionId, score, questionScore);
     }
 

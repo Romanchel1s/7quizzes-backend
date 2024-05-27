@@ -1,8 +1,10 @@
 package it.sevenbits.sixthpractice.core.service.games;
 
 import it.sevenbits.sixthpractice.core.model.games.GameStatus;
+import it.sevenbits.sixthpractice.core.model.players.PlayerScore;
 import it.sevenbits.sixthpractice.core.model.questions.Question;
 
+import it.sevenbits.sixthpractice.core.model.rooms.GetRoomResponse;
 import it.sevenbits.sixthpractice.core.repository.games.GameRepository;
 import it.sevenbits.sixthpractice.core.repository.questions.QuestionRepository;
 import it.sevenbits.sixthpractice.core.repository.rooms.RoomRepository;
@@ -10,6 +12,7 @@ import it.sevenbits.sixthpractice.core.repository.users.UserRepository;
 import org.springframework.scheduling.concurrent.ConcurrentTaskScheduler;
 
 import java.util.Date;
+import java.util.List;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 
@@ -56,8 +59,7 @@ public class TimeGameService implements GameService {
         if (gameStatus.getStatus().equals("IN_PROGRESS")) {
             throw new RuntimeException("Game has already started");
         }
-        gameRepository.changeGameStatus(roomId, "IN_PROGRESS");
-        gameRepository.setCurrentTime(roomId);
+        gameRepository.startGame(roomId);
 
         taskScheduler.schedule(
                 () -> gameRepository.finishGame(roomId),
@@ -65,12 +67,22 @@ public class TimeGameService implements GameService {
         );
         Question firstQuestion = new Question(questionRepository.getNextQuestionId(roomId, 0));
         gameRepository.changeGameQuestion(roomId, firstQuestion.getQuestionId());
-        gameRepository.updateQuestionNumber(roomId);
         return firstQuestion;
     }
 
     @Override
     public GameStatus getGameStatus(final String roomId) {
+//        GetRoomResponse room = roomRepository.getRoom(roomId);
+//        String ownerId = room.getOwnerId();
+//        GameStatus  gameStatus = gameRepository.getGameStatus(roomId);
+//        List<PlayerScore> playersScore = gameStatus.getPlayersScore();
+//        for (PlayerScore playerScore : playersScore) {
+//            if (playerScore.getPlayerId().equals(ownerId)) {
+//                return gameRepository.getGameStatus(roomId);
+//            }
+//        }
+//        roomRepository.deleteRoom(roomId);
+//        return null;
         return gameRepository.getGameStatus(roomId);
     }
 

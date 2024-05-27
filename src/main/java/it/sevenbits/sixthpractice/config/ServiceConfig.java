@@ -42,8 +42,8 @@ public class ServiceConfig {
      */
     @Bean
     public RoomService roomService(final RoomRepository roomRepository, final GameRepository gameRepository,
-                                   final UserRepository userRepository) {
-        return new SimpleRoomService(roomRepository, gameRepository, userRepository);
+                                   final UserRepository userRepository, final PlayerRepository playerRepository) {
+        return new SimpleRoomService(roomRepository, gameRepository, userRepository, playerRepository);
     }
     /**
      * Provides a bean for QuestionService.

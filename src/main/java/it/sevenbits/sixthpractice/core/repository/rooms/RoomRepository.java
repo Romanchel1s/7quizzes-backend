@@ -36,4 +36,5 @@ public interface RoomRepository {
      */
     void leaveRoom(String playerId);
     void joinRoom(String roomId, String playerId);
+    void deleteRoom(String roomId);
 }

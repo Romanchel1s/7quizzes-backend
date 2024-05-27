@@ -3,6 +3,7 @@ package it.sevenbits.sixthpractice.core.repository.rooms;
 import it.sevenbits.sixthpractice.core.model.players.Player;
 import it.sevenbits.sixthpractice.core.model.rooms.GetRoomResponse;
 import it.sevenbits.sixthpractice.core.model.rooms.Room;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcOperations;
 
 
@@ -46,19 +47,23 @@ public class DataBaseRoomRepository implements RoomRepository {
                 "FROM room r JOIN player p ON r.room_id = p.room_id " +
                 "WHERE r.room_id = ?" +
                 "GROUP BY r.room_id;";
-        return jdbcOperations.queryForObject(sql, (resultSet, i) -> {
-            String roomId = resultSet.getString("room_id");
-            String ownerId = resultSet.getString("owner_id");
-            String roomName = resultSet.getString("room_name");
-            Array players = resultSet.getArray("players");
-            String[] playerIds = (String[]) players.getArray();
-            List<Player> playersList = new ArrayList<>();
-            for (int j = 0; j < playerIds.length; j++) {
-                String playerId = playerIds[j];
-                playersList.add(new Player(playerId));
-            }
-            return new GetRoomResponse(roomId, ownerId, roomName, playersList);
-        }, id);
+        try {
+            return jdbcOperations.queryForObject(sql, (resultSet, i) -> {
+                String roomId = resultSet.getString("room_id");
+                String ownerId = resultSet.getString("owner_id");
+                String roomName = resultSet.getString("room_name");
+                Array players = resultSet.getArray("players");
+                String[] playerIds = (String[]) players.getArray();
+                List<Player> playersList = new ArrayList<>();
+                for (int j = 0; j < playerIds.length; j++) {
+                    String playerId = playerIds[j];
+                    playersList.add(new Player(playerId));
+                }
+                return new GetRoomResponse(roomId, ownerId, roomName, playersList);
+            }, id);
+        } catch (EmptyResultDataAccessException e) {
+            throw new IllegalArgumentException("Room with roomId " + id + " not found.");
+        }
     }
 
     @Override
@@ -69,8 +74,8 @@ public class DataBaseRoomRepository implements RoomRepository {
         );
 
         int playerRows = jdbcOperations.update(
-                "UPDATE player SET room_id = ? WHERE player_id = ?",
-                roomId, playerId
+                "UPDATE player SET room_id = ?, is_owner = ? WHERE player_id = ?",
+                roomId, true, playerId
         );
         return new Room(roomId, roomName);
     }
@@ -95,6 +100,28 @@ public class DataBaseRoomRepository implements RoomRepository {
 
         if (rows == 0) {
             throw new IllegalArgumentException("Player with playerId " + playerId + " not found.");
+        }
+    }
+
+    @Override
+    public void deleteRoom(String roomId) {
+        int gameRows = jdbcOperations.update(
+                "DELETE FROM game WHERE room_id = ?",
+                roomId
+        );
+
+        int playerRows = jdbcOperations.update(
+                "UPDATE player SET room_id = NULL WHERE room_id = ?",
+                roomId
+        );
+
+        int roomRows = jdbcOperations.update(
+                "DELETE FROM room WHERE room_id = ?",
+                roomId
+        );
+
+        if (roomRows == 0) {
+            throw new RuntimeException("Room with roomId " + roomId + " not found.");
         }
     }
 }

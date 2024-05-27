@@ -82,4 +82,5 @@ public interface GameRepository {
      * @param roomId the ID of the room where the game is to be finished
      */
     void finishGame(String roomId);
+    void startGame(String roomId);
 }

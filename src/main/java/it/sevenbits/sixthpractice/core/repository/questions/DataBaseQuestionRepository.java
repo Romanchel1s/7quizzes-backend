@@ -2,6 +2,9 @@ package it.sevenbits.sixthpractice.core.repository.questions;
 
 import it.sevenbits.sixthpractice.core.model.questions.QuestionAnswer;
 import it.sevenbits.sixthpractice.core.model.questions.QuestionWithOptions;
+import it.sevenbits.sixthpractice.web.controller.users.BodyLoginController;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.core.JdbcOperations;
 
 import java.sql.Array;
@@ -21,6 +24,7 @@ public class DataBaseQuestionRepository implements QuestionRepository {
     private final JdbcOperations jdbcOperations;
     // roomId, questionId
     private final Dictionary<String, List<String>> gameQuestions;
+    private static final Logger LOGGER = LoggerFactory.getLogger(BodyLoginController.class);
     /**
      * Constructs a DataBaseQuestionRepository with the specified JdbcOperations instance.
      * @param jdbcOperations the JdbcOperations instance for database interactions
@@ -119,6 +123,7 @@ public class DataBaseQuestionRepository implements QuestionRepository {
 
         List<String> questions = jdbcOperations.queryForList(sql, new Object[]{NUMBER_OF_QUESTIONS}, String.class);
         gameQuestions.put(roomId, questions);
+        LOGGER.info("roomId" + questions.toString());
         return "";
     }
 }

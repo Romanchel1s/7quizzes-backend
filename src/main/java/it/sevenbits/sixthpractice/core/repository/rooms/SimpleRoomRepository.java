@@ -42,7 +42,7 @@ public class SimpleRoomRepository implements RoomRepository {
     }
 
     @Override
-    public void deleteRoom(String roomId) {
+    public void deleteRoom(final String roomId) {
 
     }
 

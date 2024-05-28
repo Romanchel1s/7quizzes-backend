@@ -48,11 +48,15 @@ public class SecurityConfig {
      *
      * @param passwordEncoder    The PasswordEncoder for encoding passwords.
      * @param usersRepository    The UserRepository for accessing user data.
+     * @param handlebars         The Handlebars template engine.
+     * @param javaMailSender     The JavaMailSender for sending emails.
      * @return The IRegistrationService bean.
      */
     @Bean
     public IRegistrationService registrationService(final PasswordEncoder passwordEncoder,
-                                                    final UserRepository usersRepository, final Handlebars handlebars, final JavaMailSender javaMailSender) {
+                                                    final UserRepository usersRepository,
+                                                    final Handlebars handlebars,
+                                                    final JavaMailSender javaMailSender) {
         return new RegistrationService(usersRepository, passwordEncoder, handlebars, javaMailSender);
     }
 

@@ -39,6 +39,7 @@ public class ServiceConfig {
      * @param roomRepository the `RoomRepository` instance used to manage room-related operations
      * @param gameRepository the `GameRepository` instance used for game-related operations within rooms
      * @param userRepository the `UserRepository` instance used to manage user-related operations
+     * @param playerRepository the `PlayerRepository` instance used to manage player-related operations
      * @return a `RoomService` bean for managing room-related operations
      */
     @Bean
@@ -62,6 +63,10 @@ public class ServiceConfig {
         return new SimpleQuestionService(questionRepository, gameRepository, playerRepository, userRepository);
     }
 
+    /**
+     * Provides a bean for HandleBars
+     * @return the handlebars bean.
+     */
     @Bean
     public Handlebars handlebars() {
         return new Handlebars();

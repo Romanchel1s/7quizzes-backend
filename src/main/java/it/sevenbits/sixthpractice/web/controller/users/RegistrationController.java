@@ -36,6 +36,8 @@ public class RegistrationController {
      *
      * @param signUpRequest The sign-up request containing user information.
      * @return ResponseEntity indicating the success or failure of the registration process.
+     * @throws IOException if registration fails due to an I/O error.
+     * @throws MessagingException if registration fails due to an email error.
      */
     @PostMapping
     @ResponseBody

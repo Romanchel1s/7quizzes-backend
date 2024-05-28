@@ -17,6 +17,8 @@ public interface IRegistrationService {
      *
      * @param signUpRequest The sign-up request containing user information.
      * @return The registered user.
+     * @throws IOException if registration fails due to an I/O error.
+     * @throws MessagingException if registration fails due to an email error.
      */
     User register(final SignUpRequest signUpRequest) throws IOException, MessagingException;
 }

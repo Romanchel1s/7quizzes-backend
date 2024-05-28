@@ -35,8 +35,11 @@ public class RegistrationService implements IRegistrationService {
      *
      * @param users           The UserRepository for accessing user data.
      * @param passwordEncoder The PasswordEncoder for encoding passwords.
+     * @param handlebars      The Handlebars template engine
+     * @param javaMailSender  The JavaMailSender for sending emails
      */
-    public RegistrationService(final UserRepository users, final PasswordEncoder passwordEncoder, final Handlebars handlebars, final JavaMailSender javaMailSender) {
+    public RegistrationService(final UserRepository users, final PasswordEncoder passwordEncoder,
+                               final Handlebars handlebars, final JavaMailSender javaMailSender) {
         this.users = users;
         this.passwordEncoder = passwordEncoder;
         this.handlebars = handlebars;
@@ -63,14 +66,14 @@ public class RegistrationService implements IRegistrationService {
             return newUser;
         }
     }
-    private String compileTemplate(final String login, final String link) throws IOException{
+    private String compileTemplate(final String login, final String link) throws IOException {
         Template template = handlebars.compile("template/registration");
         Map<String, Object> templateParams = new HashMap<>();
         templateParams.put("username", login);
         templateParams.put("link", link);
         return template.apply(templateParams);
     }
-    private void sendEmail(String compiledTemplate, String email) throws MessagingException {
+    private void sendEmail(final String compiledTemplate, final String email) throws MessagingException {
         MimeMessage mimeMessage = javaMailSender.createMimeMessage();
         MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, "utf-8");
         helper.setFrom("noreply@example.com");

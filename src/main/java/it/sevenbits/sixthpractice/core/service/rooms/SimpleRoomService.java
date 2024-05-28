@@ -35,6 +35,7 @@ public class SimpleRoomService implements RoomService {
      * @param roomRepository the repository for managing room-related operations
      * @param gameRepository the repository for managing game-related operations within rooms
      * @param userRepository the repository for managing user-related operations
+     * @param playerRepository the repository for managing player-related operations
      */
     public SimpleRoomService(final RoomRepository roomRepository, final GameRepository gameRepository,
                              final UserRepository userRepository, final PlayerRepository playerRepository) {

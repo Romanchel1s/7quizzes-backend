@@ -104,7 +104,7 @@ public class DataBaseRoomRepository implements RoomRepository {
     }
 
     @Override
-    public void deleteRoom(String roomId) {
+    public void deleteRoom(final String roomId) {
         int gameRows = jdbcOperations.update(
                 "DELETE FROM game WHERE room_id = ?",
                 roomId

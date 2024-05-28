@@ -1,5 +1,6 @@
 package it.sevenbits.sixthpractice.config;
 
+import com.github.jknack.handlebars.Handlebars;
 import it.sevenbits.sixthpractice.core.repository.games.GameRepository;
 import it.sevenbits.sixthpractice.core.repository.players.PlayerRepository;
 import it.sevenbits.sixthpractice.core.repository.rooms.RoomRepository;
@@ -59,5 +60,10 @@ public class ServiceConfig {
                                            final PlayerRepository playerRepository, final GameRepository gameRepository,
                                            final UserRepository userRepository) {
         return new SimpleQuestionService(questionRepository, gameRepository, playerRepository, userRepository);
+    }
+
+    @Bean
+    public Handlebars handlebars() {
+        return new Handlebars();
     }
 }

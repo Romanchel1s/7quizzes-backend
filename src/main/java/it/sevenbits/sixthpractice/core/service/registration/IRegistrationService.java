@@ -3,6 +3,9 @@ package it.sevenbits.sixthpractice.core.service.registration;
 
 import it.sevenbits.sixthpractice.core.model.users.User;
 import it.sevenbits.sixthpractice.web.controller.model.SignUpRequest;
+import jakarta.mail.MessagingException;
+
+import java.io.IOException;
 
 /**
  * Service interface for user registration.
@@ -15,6 +18,6 @@ public interface IRegistrationService {
      * @param signUpRequest The sign-up request containing user information.
      * @return The registered user.
      */
-    User register(final SignUpRequest signUpRequest);
+    User register(final SignUpRequest signUpRequest) throws IOException, MessagingException;
 }
 

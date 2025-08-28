@@ -56,8 +56,7 @@ public class TimeGameService implements GameService {
         if (gameStatus.getStatus().equals("IN_PROGRESS")) {
             throw new RuntimeException("Game has already started");
         }
-        gameRepository.changeGameStatus(roomId, "IN_PROGRESS");
-        gameRepository.setCurrentTime(roomId);
+        gameRepository.startGame(roomId);
 
         taskScheduler.schedule(
                 () -> gameRepository.finishGame(roomId),
@@ -65,12 +64,22 @@ public class TimeGameService implements GameService {
         );
         Question firstQuestion = new Question(questionRepository.getNextQuestionId(roomId, 0));
         gameRepository.changeGameQuestion(roomId, firstQuestion.getQuestionId());
-        gameRepository.updateQuestionNumber(roomId);
         return firstQuestion;
     }
 
     @Override
     public GameStatus getGameStatus(final String roomId) {
+//        GetRoomResponse room = roomRepository.getRoom(roomId);
+//        String ownerId = room.getOwnerId();
+//        GameStatus  gameStatus = gameRepository.getGameStatus(roomId);
+//        List<PlayerScore> playersScore = gameStatus.getPlayersScore();
+//        for (PlayerScore playerScore : playersScore) {
+//            if (playerScore.getPlayerId().equals(ownerId)) {
+//                return gameRepository.getGameStatus(roomId);
+//            }
+//        }
+//        roomRepository.deleteRoom(roomId);
+//        return null;
         return gameRepository.getGameStatus(roomId);
     }
 

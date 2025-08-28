@@ -1,5 +1,6 @@
 package it.sevenbits.sixthpractice.core.repository.players;
 
+import it.sevenbits.sixthpractice.core.model.players.PlayerRoomInfo;
 import org.springframework.jdbc.core.JdbcOperations;
 /**
  * DataBasePlayerRepository is an implementation of the PlayerRepository interface
@@ -49,5 +50,15 @@ public class DataBasePlayerRepository implements PlayerRepository {
         if (row == 0) {
             throw new IllegalArgumentException("Player with playerId " + playerId + " not found.");
         }
+    }
+    @Override
+    public PlayerRoomInfo getPlayerRoomInfo(final String playerId) {
+        String sql = "SELECT room_id, is_owner FROM player WHERE player_id = ?";
+
+        return jdbcOperations.queryForObject(sql, (resultSet, i) -> {
+            String roomId = resultSet.getString("room_id");
+            boolean isOwner = resultSet.getBoolean("is_owner");
+            return new PlayerRoomInfo(roomId, isOwner);
+        }, playerId);
     }
 }

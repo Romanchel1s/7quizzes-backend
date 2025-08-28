@@ -41,6 +41,11 @@ public class SimpleRoomRepository implements RoomRepository {
 
     }
 
+    @Override
+    public void deleteRoom(final String roomId) {
+
+    }
+
     private String getNextID() {
         return UUID.randomUUID().toString();
     }

@@ -35,5 +35,17 @@ public interface RoomRepository {
      * @param playerId the ID of the player
      */
     void leaveRoom(String playerId);
+
+    /**
+     * Method for a player to join a room.
+     * @param roomId the ID of the room
+     * @param playerId the ID of the player
+     */
     void joinRoom(String roomId, String playerId);
+
+    /**
+     * Method to delete a room.
+     * @param roomId the ID of the room
+     */
+    void deleteRoom(String roomId);
 }

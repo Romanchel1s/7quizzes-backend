@@ -36,6 +36,7 @@ CREATE TABLE game (
 CREATE TABLE player (
     player_id CHAR(36) NOT NULL,
     room_id CHAR(36),
+    is_owner BOOLEAN,
     score INTEGER,
     question_id VARCHAR,
     question_number INTEGER,

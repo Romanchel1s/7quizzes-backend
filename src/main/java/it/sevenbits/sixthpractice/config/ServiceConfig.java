@@ -1,5 +1,6 @@
 package it.sevenbits.sixthpractice.config;
 
+import com.github.jknack.handlebars.Handlebars;
 import it.sevenbits.sixthpractice.core.repository.games.GameRepository;
 import it.sevenbits.sixthpractice.core.repository.players.PlayerRepository;
 import it.sevenbits.sixthpractice.core.repository.rooms.RoomRepository;
@@ -38,12 +39,13 @@ public class ServiceConfig {
      * @param roomRepository the `RoomRepository` instance used to manage room-related operations
      * @param gameRepository the `GameRepository` instance used for game-related operations within rooms
      * @param userRepository the `UserRepository` instance used to manage user-related operations
+     * @param playerRepository the `PlayerRepository` instance used to manage player-related operations
      * @return a `RoomService` bean for managing room-related operations
      */
     @Bean
     public RoomService roomService(final RoomRepository roomRepository, final GameRepository gameRepository,
-                                   final UserRepository userRepository) {
-        return new SimpleRoomService(roomRepository, gameRepository, userRepository);
+                                   final UserRepository userRepository, final PlayerRepository playerRepository) {
+        return new SimpleRoomService(roomRepository, gameRepository, userRepository, playerRepository);
     }
     /**
      * Provides a bean for QuestionService.
@@ -59,5 +61,14 @@ public class ServiceConfig {
                                            final PlayerRepository playerRepository, final GameRepository gameRepository,
                                            final UserRepository userRepository) {
         return new SimpleQuestionService(questionRepository, gameRepository, playerRepository, userRepository);
+    }
+
+    /**
+     * Provides a bean for HandleBars
+     * @return the handlebars bean.
+     */
+    @Bean
+    public Handlebars handlebars() {
+        return new Handlebars();
     }
 }

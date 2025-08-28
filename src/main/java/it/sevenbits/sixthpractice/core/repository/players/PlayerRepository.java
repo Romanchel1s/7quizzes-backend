@@ -1,5 +1,7 @@
 package it.sevenbits.sixthpractice.core.repository.players;
 
+import it.sevenbits.sixthpractice.core.model.players.PlayerRoomInfo;
+
 /**
  * The PlayerRepository interface defines operations for managing player-related data.
  *
@@ -42,4 +44,11 @@ public interface PlayerRepository {
      * @param questionNumber the new question number to set for the player
      */
     void updatePlayerQuestionNumber(String playerId, int questionNumber);
+
+    /**
+     * Gets the room info for the player with the specified ID.
+     * @param playerId the ID of the player
+     * @return the player room info
+     */
+    PlayerRoomInfo getPlayerRoomInfo(final String playerId);
 }

@@ -12,8 +12,8 @@ spring:
   mail:
     host: smtp.mailgun.org
     port: 587
-    username: postmaster@sandbox71ec3ef9326d4dbd9bd80ad9a6afde1f.mailgun.org
-    password: 7d445e752268897f37c6dd51ed376b70-0996409b-f7aa8664
+    username: ${MAILGUN_USERNAME}
+    password: ${MAILGUN_PASSWORD}
 
 jwt:
   issuer: 'purtov143@gmail.com'
